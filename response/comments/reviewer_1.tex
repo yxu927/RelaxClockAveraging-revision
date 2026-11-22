@@ -1,0 +1,28 @@
+% Reviewer 1: R1.G is the general assessment; R1.1 and R1.2 retain the original major-comment numbering.
+\commentgroup{General comments}
+
+\begin{reviewcomment}{R1.G}
+Comments to manuscript USYB-2026-185 titled \textquotedblleft{}A hierarchical clock-mixture model for Bayesian phylogenetic dating\textquotedblright{}:
+
+The authors have proposed a hierarchical mixture approach for identifying the best molecular clock model for a given dataset, addressing a long-standing practical problem in Bayesian phylogenetic dating. The conventional approach --- estimating the marginal likelihood separately under each candidate clock model and selecting the best-supported one --- is computationally expensive, requires multiple independent MCMC runs, and can be sensitive to run-to-run variability in the marginal likelihood estimates. Model averaging has been suggested as a more efficient alternative by several recent studies, but a coherent single-analysis framework jointly comparing the strict clock, the uncorrelated lognormal relaxed clock (UCLN; Drummond et al. 2006), and an autocorrelated clock (Thorne et al. 1998; Kishino et al. 2001) has not previously been implemented. The authors address this gap by placing posterior probability on all three clock families within a single MCMC analysis, implemented as the open-source RelaxClockAveraging package for BEAST 2. The approach operates at two levels: at the top level, a strict-clock and a relaxed-clock likelihood are mixed analytically; within the relaxed class, support is divided between UCLN and an autocorrelated clock through stochastic-search variable selection on a shared branch-rate vector. This hierarchical decomposition is conceptually well motivated, and the observation that the top-level mixture can cross the strict/relaxed boundary precisely because the strict likelihood does not depend on the rate vector , which is correctly distinguished in this paper. This is a meaningful contribution to Bayesian divergence-time estimation and, subject to the concerns raised below, is suitable for publication in Systematic Biology. However, I have a few major comments that are required to be addressed.
+\end{reviewcomment}
+\response{}
+
+
+\commentgroup{Major comments}
+
+\begin{reviewcomment}{R1.1}
+1. Model averaging reduces predictive sharpness compared to model selection.
+
+The mixture likelihood \(L_w = w_s L_s + w_r L_r\) is a weighted sum of likelihood surfaces that in general peak in different regions of parameter space. The posterior under this mixture is therefore spread across a region between the individual model peaks rather than concentrated around the truth under any single model --- producing a more diffuse distribution than either individual posterior alone. When one model dominates strongly, as in RSV-A (\(P_{\mathrm{UC}}\approx 0.991\)), the averaged posterior is essentially the UCLN posterior and the diffusion is negligible. But when support is genuinely split across families, as in H3N2 (\(P_{\mathrm{S}}=0.256\), \(P_{\mathrm{UC}}=0.128\), \(P_{\mathrm{AC}}=0.615\)), the averaged posterior is a blend of three surfaces peaking at different divergence times, and the predictive sharpness is genuinely reduced relative to simply selecting the best-supported model and reporting its posterior. In deep-divergence settings with fossil calibrations --- primates, mammals, flowering plants --- where UCLN and GBM posteriors can differ by 10--20 million years on crown-group ages (dos Reis et al. 2018; Barba-Montoya et al. 2018), this diffusion is not a minor technical cost but a substantive loss of inferential precision. Furthermore, Yang and Zhu (2018) showed that Bayesian model selection among misspecified models is overconfident; model averaging does not resolve this --- it distributes that overconfidence across a blended posterior. The authors should explicitly characterise or explain in the paper when model averaging is preferable to model selection and when the loss of predictive sharpness outweighs the gain in robustness.
+\end{reviewcomment}
+\response{}
+
+
+\begin{reviewcomment}{R1.2}
+2. Misspecification is the most important untested failure model.
+
+All 300 simulated replicates are generated and analysed under correct model specification, with timescales anchored by exact sampling dates. The authors state explicitly in Supplementary Note 3.1 that the simulation study was designed to validate implementation correctness only, not robustness to model misspecification. This leaves the most critical known failure mode untested. Panchaksaram et al. (2025) showed that badly misspecified fossil calibrations drive posterior model probabilities to one for the wrong rate model even as data accumulate, even though slight misspecifications can be tolerated. Averaging over clock families does not confer immunity --- when each individual likelihood surface \(L_{\mathrm{S}}\), \(L_{\mathrm{UCLN}}\), \(L_{\mathrm{AC}}\) is distorted by misspecification, the mixture produces a confident answer centred on a weighted combination of wrong answers, with no internal diagnostic to flag the problem. This is in contrast to the standalone marginal-likelihood approach, where comparing model selection results in presence and absence of fossil calibrations can reveal calibration conflicts (Panchaksaram et al. 2025). Given that the paper's stated purpose is to carry clock uncertainty into reported divergence times, some simulation analysis with misspecified calibrations would materially strengthen the paper. At present this risk is confined to one sentence (lines 685--687).
+\end{reviewcomment}
+\response{}
+

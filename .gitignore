@@ -1,0 +1,25 @@
+# macOS metadata
+.DS_Store
+._*
+
+# LaTeX compilation intermediates (keep source files, figures, and PDFs)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex
+*.synctex.gz
+*.synctex(busy)
+*.synctex.gz(busy)
+*.bcf
+*.run.xml
+*.xdv
+*.nav
+*.snm
+*.vrb

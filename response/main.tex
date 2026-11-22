@@ -1,0 +1,138 @@
+\documentclass[11pt,a4paper]{article}
+
+% Main file. Compile with pdfLaTeX twice.
+% Fill only \response{...} in comments/*.tex; keep every original comment.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=24mm,
+            headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{xparse}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+
+\hypersetup{
+  pdftitle={Response to the decision letter - USYB-2026-185},
+  pdfauthor={Yuan Xu and coauthors},
+  pdfsubject={Response template; decision dated 12 October 2026}
+}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.05}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Systematic Biology}
+\fancyhead[R]{\small USYB-2026-185}
+\fancyfoot[C]{\small\thepage\ of \pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.1\baselineskip}{0.45\baselineskip}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{0.75\baselineskip}{0.15\baselineskip}
+
+\newcommand{\reviewsection}[1]{%
+  \section*{#1}%
+  \addcontentsline{toc}{section}{#1}}
+
+% Delay a group heading until its first comment, so it never stands alone
+% at the bottom of a page.
+\newcommand{\pendingreviewgroup}{}
+\newcommand{\commentgroup}[1]{\gdef\pendingreviewgroup{#1}}
+\newsavebox{\reviewmeasure}
+\newlength{\reviewspace}
+
+% One block per original comment; no boxes, extra columns, or duplicated
+% "Changes in the manuscript" fields. Long comments may continue on a new page.
+\NewDocumentEnvironment{reviewcomment}{m +b}{%
+  \par\addvspace{0.75\baselineskip}%
+  % Reserve space for the original comment and the first response line.
+  % Substantive responses can continue naturally across pages.
+  \setbox\reviewmeasure=\vbox{%
+    \hsize=\linewidth
+    \parindent=0pt\parskip=0.35em
+    \noindent\textbf{#1}\par
+    #2\par
+    \noindent\textbf{Response:}\strut\par}%
+  \setlength{\reviewspace}{\dimexpr\ht\reviewmeasure+\dp\reviewmeasure+\baselineskip\relax}%
+  \ifx\pendingreviewgroup\empty\else
+    \addtolength{\reviewspace}{3\baselineskip}%
+  \fi
+  \ifdim\reviewspace<\textheight
+    \Needspace{\reviewspace}%
+  \else
+    \Needspace{8\baselineskip}%
+  \fi
+  \ifx\pendingreviewgroup\empty\else
+    \subsection*{\pendingreviewgroup}%
+    \addcontentsline{toc}{subsection}{\pendingreviewgroup}%
+    \gdef\pendingreviewgroup{}%
+  \fi
+  \phantomsection\label{comment:#1}%
+  \noindent\textbf{#1}\par\nobreak
+  \begingroup\setlength{\parskip}{0.35em}%
+  #2\par\endgroup\nobreak
+}{}
+
+% Leave empty while a reply is pending. For example, once the edit is done:
+% \response{Deleted (p.~X, line~Y).}
+% For a substantive issue, include the answer, evidence, and location here.
+\newcommand{\response}[1]{%
+  \par\nobreak\smallskip
+  \noindent\textbf{Response:}\enspace
+  \if\relax\detokenize{#1}\relax
+    \textit{[To be completed.]}%
+  \else
+    #1%
+  \fi
+  \par}
+
+\newenvironment{reviewnote}{%
+  \par\smallskip\begingroup\ignorespaces
+}{%
+  \par\endgroup\smallskip}
+
+\begin{document}
+
+{\LARGE\bfseries Response to the decision letter\par}
+\vspace{0.25em}
+{\large A hierarchical clock-mixture model for Bayesian phylogenetic dating\par}
+\vspace{0.35em}
+\textbf{Manuscript:} USYB-2026-185\hfill
+\textbf{Decision date:} 12 October 2026
+
+\vspace{0.6em}
+Dear Professor Thomson,
+
+We thank you, Professor Ho, and Reviewer~1 for the careful evaluation of our
+manuscript and the opportunity to revise it.
+
+The comments are reproduced below in their original order, followed by our
+responses. Page and line numbers in the comments refer to the submitted manuscript;
+locations in our responses refer to the marked revised manuscript.
+
+\clearpage
+\reviewsection{Associate Editor: Simon Ho}
+\textbf{Recommendation:} Major Revision
+\input{comments/associate_editor.tex}
+
+\clearpage
+\reviewsection{Reviewer 1}
+\input{comments/reviewer_1.tex}
+
+\end{document}
