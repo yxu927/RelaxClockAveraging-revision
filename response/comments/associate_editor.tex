@@ -11,21 +11,19 @@ This manuscript presents and evaluates an approach for averaging between clock m
 \begin{reviewcomment}{AE.2}
 Reviewer 1 has suggested expanding the scope of the simulations to include misspecified calibrations. This would be a useful addition to the study. 
 \end{reviewcomment}
-\response{}
+\response{We have added calibration-sensitivity analyses using three simulated alignments, one generated under each candidate clock. Each alignment was analysed under a reference target-node calibration, two older alternatives, and omission of the target calibration, while retaining the same root calibration. The new analyses and their limitations are described in the Methods (p.~11, lines~365--374), Results (pp.~14--15, lines~493--503), and Discussion (pp.~26--27, lines~776--786), with the full design and results in Supplementary Note~6 (pp.~24--27, Fig.~S5 and Table~S6). Please also see our response to R1.2.}
 
 
 \begin{reviewcomment}{AE.3}
 The Discussion is rather technical and I think that it can be expanded to address some other key relevant issues, such as whether rate autocorrelation is expected as a general feature of molecular evolution. The approach presented in this manuscript provides an ideal means of testing for this pattern more generally, with the potential to provide insights into the drivers of molecular rate variation across lineages. We might also expect the degree of rate autocorrelation to vary with the taxonomic scale of analysis (discussed previously -- e.g., Ho 2009 \textquotedblleft{}An examination of phylogenetic models of substitution rate variation among lineages\textquotedblright{}) or across data types such as amino acids, third codon sites, and mitochondrial vs nuclear genomes (Tao et al. 2019 \textquotedblleft{}A machine learning method for detecting autocorrelation of evolutionary rates in large phylogenies\textquotedblright{}).
 \end{reviewcomment}
-\response{We have cited Ho (2009) and Tao et al. (2019) and expanded the Discussion on the biological basis of rate autocorrelation and its potential variation with taxonomic scale and sequence type (p.~XX, lines~XX--XX).}
+\response{We have cited Ho (2009) and Tao et al. (2019) and expanded the Discussion on the biological basis of rate autocorrelation and its potential variation with taxonomic scale and sequence type (p.~25, lines~714--723).}
 
 
 \begin{reviewcomment}{AE.4}
 Some sections of the manuscript are slightly repetitive or bloated (particularly parts of the Results) and I encourage the authors to revise the text to make it more concise. I point out a few instances of repetitive text in my specific comments below.
 \end{reviewcomment}
-\response{Thank you. We have shortened the abstract, removed repetition
-in Sections~2.1--2.2 and the rbcL and H3N2 results, and condensed the
-H3N2 figure caption.}
+\response{Thank you. We have shortened the abstract (pp.~1--2, lines~2--47), removed repetition in Sections~2.1--2.2 (pp.~4--5, lines~136--153, p.~5, lines~174--175, and p.~6, lines~190--194) and the \textit{rbcL} and H3N2 results (p.~18, lines~589--591 and p.~21, lines~632--637), and condensed the H3N2 figure caption (Fig.~4, p.~23).}
 
 
 \commentgroup{Abstract}
@@ -33,25 +31,25 @@ H3N2 figure caption.}
 \begin{reviewcomment}{AE.5}
 At about 340 words, the abstract is quite long but it would benefit from the addition of one or two introductory sentences to provide more background for the study. I recommend removing most of the detail about the various case studies and instead reporting the general results from these case studies in just one or two sentences.
 \end{reviewcomment}
-\response{We have shortened the abstract from approximately 340 to 250 words, added two sentences to provide broader context, and condensed the four case-study descriptions into two sentences summarizing their principal findings (p.~XX, lines~XX--XX).}
+\response{We have shortened the abstract from approximately 340 to 250 words (pp.~1--2, lines~2--47), added two sentences to provide broader context (p.~1, lines~4--6), and condensed the four case-study descriptions into two sentences summarizing their principal findings (p.~2, lines~39--42).}
 
 
 \begin{reviewcomment}{AE.6}
 Line 2. Please add 1 or 2 introductory sentences to provide broader context.
 \end{reviewcomment}
-\response{We have added two introductory sentences explaining the role of molecular dating and its dependence on assumptions about among-lineage rate variation (p.~XX, lines~XX--XX).}
+\response{We have added two introductory sentences explaining the role of molecular dating and its dependence on assumptions about among-lineage rate variation (p.~1, lines~4--6).}
 
 
 \begin{reviewcomment}{AE.7}
 Line 6. Delete comma after \textquotedblleft{}(UCLN)\textquotedblright{}.
 \end{reviewcomment}
-\response{The comma has been removed in the revised abstract (p.~XX, line~XX).}
+\response{The comma has been removed in the revised abstract (p.~1, line~11).}
 
 
 \begin{reviewcomment}{AE.8}
 Line 10. Replace \textquotedblleft{}whether branch-specific rate variation is needed at all\textquotedblright{} with \textquotedblleft{}whether there is branch-specific rate variation at all\textquotedblright{} or similar.
 \end{reviewcomment}
-\response{Revised as suggested (p.~XX, lines~XX--XX).}
+\response{Revised as suggested (p.~1, lines~22--23).}
 
 
 \begin{reviewnote}
@@ -61,31 +59,31 @@ The following comments relate to the description of the case studies, but see my
 \begin{reviewcomment}{AE.9}
 Line 18. Define \textquotedblleft{}DENV-4\textquotedblright{}.
 \end{reviewcomment}
-\response{The DENV-4 case-study description has been removed from the abstract as part of the condensation requested in AE.5. The full name is given at first mention in the Introduction (p.~XX, lines~XX--XX).}
+\response{The DENV-4 case-study description has been removed from the abstract as part of the condensation requested in AE.5 (p.~2, lines~31--33). The full name is given at first mention in the Introduction (p.~4, line~123).}
 
 
 \begin{reviewcomment}{AE.10}
 Line 20. \textquotedblleft{}On empirical benchmarks\textquotedblright{}: But the DENV-4 analysis is also based on an empirical data set?
 \end{reviewcomment}
-\response{We now explicitly describe the nested-sampling comparison as an empirical benchmark and summarize the findings across all four empirical data sets together (p.~XX, lines~XX--XX).}
+\response{We now explicitly describe the nested-sampling comparison as an empirical benchmark and summarize the findings across all four empirical data sets together (p.~2, lines~39--42).}
 
 
 \begin{reviewcomment}{AE.11}
 Line 21. Replace \textquotedblleft{}the classical 31-taxon\textquotedblright{} with \textquotedblleft{}a 31-taxon\textquotedblright{}.
 \end{reviewcomment}
-\response{This phrase has been removed as part of the abstract condensation requested in AE.5 (p.~XX, lines~XX--XX).}
+\response{This phrase has been removed as part of the abstract condensation requested in AE.5 (p.~2, line~34). The summary of the empirical findings appears on p.~2, lines~39--42.}
 
 
 \begin{reviewcomment}{AE.12}
 Line 22. Define \textquotedblleft{}RSV-A\textquotedblright{}.
 \end{reviewcomment}
-\response{The RSV-A case-study description has been removed from the abstract as part of the condensation requested in AE.5. We have defined RSV-A at its first occurrence in the Introduction (p.~XX, lines~XX--XX).}
+\response{The RSV-A case-study description has been removed from the abstract as part of the condensation requested in AE.5 (p.~2, lines~35--36). We have defined RSV-A at its first occurrence in the Introduction (p.~4, lines~128--129).}
 
 
 \begin{reviewcomment}{AE.13}
 Line 23. Explain \textquotedblleft{}H3N2\textquotedblright{} (specifically, mention that it is an influenza virus).
 \end{reviewcomment}
-\response{The H3N2 case-study description has been removed from the abstract as part of the condensation requested in AE.5. We now identify H3N2 as an influenza A virus subtype at first mention in the Introduction (p.~XX, lines~XX--XX).}
+\response{The H3N2 case-study description has been removed from the abstract as part of the condensation requested in AE.5 (p.~2, lines~36--39). We now identify H3N2 as an influenza A virus subtype at first mention in the Introduction (p.~4, line~129).}
 
 
 \commentgroup{Introduction}
@@ -93,30 +91,30 @@ Line 23. Explain \textquotedblleft{}H3N2\textquotedblright{} (specifically, ment
 \begin{reviewcomment}{AE.14}
 Line 37. Replace \textquotedblleft{}Reis et al. 2018\textquotedblright{} with \textquotedblleft{}dos Reis et al. 2018\textquotedblright{}.
 \end{reviewcomment}
-\response{Corrected in the citation and reference list (p.~XX, line~XX).}
+\response{Corrected in the citation (p.~2, lines~53--54) and reference list (p.~30, lines~864--866).}
 
 
 \begin{reviewcomment}{AE.15}
 Line 51. Replace \textquotedblleft{}Zuckerkandl 1962\textquotedblright{} with \textquotedblleft{}Zuckerkandl and Pauling 1962\textquotedblright{}.
 \end{reviewcomment}
-\response{Corrected the author list and reference entry (p.~XX, line~XX).}
+\response{Corrected the author list in the citation (p.~2, line~68) and reference entry (p.~33, lines~976--977).}
 
 
 \begin{reviewcomment}{AE.16}
 Line 60. Replace \textquotedblleft{}descendant branches tend to resemble their ancestors\textquotedblright{} with \textquotedblleft{}rates on descendent branches tend to resemble those of their ancestors\textquotedblright{}.
 \end{reviewcomment}
-\response{Revised as suggested (p.~XX, lines~XX--XX).}
+\response{Revised as suggested (p.~3, lines~77--78).}
 
 
 \begin{reviewcomment}{AE.17}
 Line 59. There is some inconsistency in the treatment of the uncorrelated and autocorrelated clocks. Why is the abbreviation \textquotedblleft{}UCLN\textquotedblright{} used for the former, and no abbreviation used for the latter? It also seems unusual to refer specifically to the UCLN but then non-specifically to the whole class of autocorrelated clock models. The model being compared in this study is specifically the autocorrelated lognormal relaxed clock. These points apply to the usage of terms throughout the manuscript.
 \end{reviewcomment}
-\response{We now identify the two relaxed-clock models as the uncorrelated lognormal relaxed clock (UCLN) and the autocorrelated lognormal relaxed clock (ACLN), and use these abbreviations consistently throughout the manuscript, including tables and figures. We have also clarified that UC and AC are retained as mathematical labels for UCLN and ACLN, respectively.}
+\response{We now identify the two relaxed-clock models as the uncorrelated lognormal relaxed clock (UCLN) and the autocorrelated lognormal relaxed clock (ACLN) in the abstract (p.~1, lines~10--11) and Introduction (p.~3, lines~73--80). We use these abbreviations in model comparisons, including Table~1 (p.~14), Figs.~1 and~2 (pp.~17 and~19), and Supplementary Fig.~S1 and Table~S1 (Supplementary Information, p.~12). We have also clarified that UC and AC are retained as mathematical labels for UCLN and ACLN, respectively (p.~7, lines~232--233 and Supplementary Note~1.1, p.~2).}
 
 \begin{reviewcomment}{AE.18}
 Line 111. I don't think that it is useful (or strictly correct) to refer to the past case studies as \textquotedblleft{}classical data sets\textquotedblright{} here. It would be sufficient simply to refer to these as \textquotedblleft{}a data set that was used as a case study by Thorne et al. (1998) in the development of a Bayesian autocorrelated clock\textquotedblright{}. The data set was used by Thorne et al. (1998) but it differs from the rbcL nucleotide data set used in the earlier study by Sanderson (1997) in his development of the non-parametric rate-smoothing method.
 \end{reviewcomment}
-\response{Revised the Introduction to identify the \textit{rbcL} amino-acid data set as a case study used by Thorne et al. (1998), and removed the expectation of a strong autocorrelated signal (p.~XX, lines~XX--XX).}
+\response{Revised the Introduction to identify the \textit{rbcL} amino-acid data set as a case study used by Thorne et al. (1998), and removed the expectation of a strong autocorrelated signal (p.~4, lines~124--128).}
 
 
 \commentgroup{Materials and Methods}
@@ -124,136 +122,134 @@ Line 111. I don't think that it is useful (or strictly correct) to refer to the 
 \begin{reviewcomment}{AE.19}
 Line 120. The first two paragraphs in this section repeat a lot of the points that were already made in the second half of the Introduction. I think that these points can be stated more concisely here.
 \end{reviewcomment}
-\response{Shortened the two opening paragraphs of Section~2.1 to reduce repetition of the Introduction while retaining the conceptual overview and implementation details (p.~XX, lines~XX--XX).}
+\response{Shortened the two opening paragraphs of Section~2.1 to reduce repetition of the Introduction while retaining the conceptual overview and implementation details (pp.~4--5, lines~136--153).}
 
 
 \begin{reviewcomment}{AE.20}
 Line 154. Repetition of the statement about branch-time-weighted mean substitution rate (also mentioned on line 152).
 \end{reviewcomment}
-\response{Removed the repeated description (p.~XX, lines~XX--XX).}
+\response{Removed the repeated description (p.~5, lines~174--175).}
 
 
 \begin{reviewcomment}{AE.21}
 Line 171. The final sentence is somewhat repetitive (points already made earlier in the paragraph) and can be condensed.
 \end{reviewcomment}
-\response{Condensed the final sentence to remove repetition while retaining the contrast with the random local clock (Section~2.2, p.~XX, lines~XX--XX).}
+\response{Condensed the final sentence to remove repetition while retaining the contrast with the random local clock (Section~2.2, p.~6, lines~190--194).}
 
 
 \begin{reviewcomment}{AE.22}
 Line 179. Replace \textquotedblleft{}relaxed part of the model\textquotedblright{} with \textquotedblleft{}relaxed part of the clock model\textquotedblright{}?
 \end{reviewcomment}
-\response{Added ``clock'' (p.~XX, line~XX).}
+\response{Added ``clock'' (p.~6, line~199).}
 
 
 \begin{reviewcomment}{AE.23}
 Line 216. It might be helpful to note whether/how this formulation differs from those of Kishino et al. (2001) and Thorne et al (1998). The initial formulation by Thorne et al. (1998)  was incorrect (or at least very biologically implausible) because the rate along a branch partly depended on the duration of its parent branch.
 \end{reviewcomment}
-\response{We have clarified how our ACLN formulation relates to Thorne et al. (1998) and Kishino et al. (2001). The conditional log-rate variance is proportional to the duration of the descendant branch, rather than to the interval between parent- and descendant-branch midpoints. The transition has the mean-preserving form used by Kishino et al. (2001), applied here directly to the shared raw branch-rate multipliers. Branch substitution rates are obtained through time-weighted normalisation and overall rate scaling, without averaging endpoint node rates. We have added these distinctions to the main text and Supplementary Note~1.3, and corrected the parent-branch description in Supplementary Note~4.1.}
+\response{We have clarified how our ACLN formulation relates to Thorne et al. (1998) and Kishino et al. (2001). The conditional log-rate variance is proportional to the duration of the descendant branch, rather than to the interval between parent- and descendant-branch midpoints. The transition has the mean-preserving form used by Kishino et al. (2001), applied here directly to the shared raw branch-rate multipliers. Branch substitution rates are obtained through time-weighted normalisation and overall rate scaling, without averaging endpoint node rates. We have added these distinctions to the main text (p.~7, line~245, Eq.~8, and p.~8, lines~248--251) and Supplementary Note~1.3 (pp.~3--4), and corrected the parent-branch description in Supplementary Note~4.1 (p.~13).}
 
 
 \begin{reviewcomment}{AE.24}
 Line 284. \textquotedblleft{}JTT\textquotedblright{} requires explanation here.
 \end{reviewcomment}
-\response{Defined JTT at first mention and added the original reference (p.~XX, lines~XX--XX).}
+\response{Defined JTT at first mention (p.~10, lines~320--321) and added the original reference (p.~31, lines~909--910).}
 
 
 \begin{reviewcomment}{AE.25}
 Line 297. Should the Greek letter gamma here be alpha -- is this the distribution of the shape parameter?
 \end{reviewcomment}
-\response{Replaced $\gamma$ with $\alpha$ and clarified that the lognormal prior is assigned to the shape parameter of the discrete-gamma site-rate distribution (p.~XX, lines~XX--XX). The notation has also been updated in Supplementary Note~3.1.}
+\response{Replaced $\gamma$ with $\alpha$ and clarified that the lognormal prior is assigned to the shape parameter of the discrete-gamma site-rate distribution (p.~10, lines~334--335). The notation has also been updated in Supplementary Note~3.1 (p.~7).}
 
 \begin{reviewcomment}{AE.26}
 Line 306. Replace \textquotedblleft{}autocorrelated simulations\textquotedblright{} with \textquotedblleft{}autocorrelated-clock simulations\textquotedblright{}.
 \end{reviewcomment}
-\response{Revised as suggested (p.~XX, line~XX).}
+\response{We have replaced the phrase with ``ACLN simulations'', consistent with the terminology adopted in response to AE.17 (p.~10, line~344).}
 
 
 \begin{reviewcomment}{AE.27}
 Line 332. Add \textquotedblleft{}clocks\textquotedblright{} after \textquotedblleft{}autocorrelated\textquotedblright{}.
 \end{reviewcomment}
-\response{Added ``clocks'' (p.~XX, line~XX).}
+\response{Added ``clocks'' (p.~11, line~380).}
 
 \begin{reviewcomment}{AE.28}
 Line 335. Please define \textquotedblleft{}DENV-4\textquotedblright{}. Replace \textquotedblleft{}17-taxon\textquotedblright{} with \textquotedblleft{}17-tip\textquotedblright{} or \textquotedblleft{}17-isolate\textquotedblright{}? The sequences do not really represent taxa in this data set.
 \end{reviewcomment}
-\response{Defined DENV-4 and replaced ``taxon/taxa'' with ``tip/tips'' (p.~XX, lines~XX--XX; p.~XX, line~XX).}
+\response{Defined DENV-4 and replaced ``taxon/taxa'' with ``tip/tips'' (p.~11, line~382 and p.~16, line~561).}
 
 
 \begin{reviewcomment}{AE.29}
 Line 340. The meaning of \textquotedblleft{}under the same non-clock model\textquotedblright{} is unclear to me.
 \end{reviewcomment}
-\response{We have clarified that the standalone clock analyses used the same site model and tree prior as the mixture analysis (p.~XX, lines~XX--XX).}
+\response{We have clarified that the standalone clock analyses used the same site model and tree prior as the mixture analysis (p.~11, lines~387--388).}
 
 \begin{reviewcomment}{AE.30}
 Line 351. Replace \textquotedblleft{}invariant\textquotedblright{} with \textquotedblleft{}invariable\textquotedblright{}.
 \end{reviewcomment}
-\response{Corrected (p.~XX, line~XX).}
+\response{Corrected (p.~12, line~400).}
 
 
 \begin{reviewcomment}{AE.31}
 Line 355. Please define \textquotedblleft{}RSV2\textquotedblright{}.
 \end{reviewcomment}
-\response{Replaced ``RSV2'' with the full virus name, human respiratory syncytial virus subgroup A (RSV-A), and clarified that the alignment comprises partial G-gene sequences (p.~XX, lines~XX--XX).}
+\response{Replaced ``RSV2'' with the full virus name, human respiratory syncytial virus subgroup A (RSV-A), and clarified that the alignment comprises partial G-gene sequences (p.~12, lines~404--406).}
 
 \begin{reviewcomment}{AE.32}
 Line 364. Please clarify that this data set is from influenza virus, and define \textquotedblleft{}HA\textquotedblright{}.
 \end{reviewcomment}
-\response{Specified influenza A (H3N2) and defined HA (p.~XX, lines~XX--XX).}
+\response{Specified influenza A (H3N2) and defined HA (p.~12, lines~414--415).}
 
 
 \begin{reviewcomment}{AE.33}
 Line 422. Figure 1 shows the sizes of the 95\% posterior model sets, rather than the coverage. Actually Figure 1 seems unnecessary because the data in this figure are repeated in the text (lines 425--431) and replicated in Table 1. I recommend just keeping Table 1 but removing Figure 1.
 \end{reviewcomment}
-\response{Thank you. We have removed the original Figure~1 and retained Table~1. We have updated the figure references and corrected the caption
-of Supplementary Figure~S1 to describe posterior model-set sizes rather
-than coverage.}
+\response{Thank you. We have removed the original Figure~1 and retained Table~1 (p.~14). We have updated the affected figure reference (p.~14, line~471) and corrected the caption of Supplementary Figure~S1 to describe posterior model-set sizes (Supplementary Information, p.~12).}
 
 
 \begin{reviewcomment}{AE.34}
 Line 495. For clarity, replace \textquotedblleft{}low\textquotedblright{} with \textquotedblleft{}lowest\textquotedblright{}.
 \end{reviewcomment}
-\response{Revised as suggested (p.~XX, line~XX).}
+\response{Revised as suggested (p.~16, lines~556--557).}
 
 
 \begin{reviewcomment}{AE.35}
 Line 508. I don't think that the rbcL data set was originally used \textquotedblleft{}to illustrate autocorrelated rate evolution\textquotedblright{} -- instead, it was merely used as a case study in the papers that proposed autocorrelated-rate methods (nucleotide sequences by Sanderson 1997; amino acid sequences by Thorne et al. 1998). Sanderson (1997) noted that the data set was expected to show rate heterogeneity across lineages, but did not assert that rates should be autocorrelated in this data set specifically.
 \end{reviewcomment}
-\response{Revised the Methods to describe the data set as a case study and removed the claim in the Results that our analysis recovered a previously established autocorrelated signal (Methods, p.~XX, lines~XX--XX; Results, p.~XX, lines~XX--XX).}
+\response{Revised the Methods to describe the data set as a case study (p.~12, lines~395--396) and removed the claim in the Results that our analysis recovered a previously established autocorrelated signal (p.~18, lines~568--571).}
 
 
 \begin{reviewcomment}{AE.36}
 Line 519. Replace \textquotedblleft{}invariant\textquotedblright{} with \textquotedblleft{}invariable\textquotedblright{}.
 \end{reviewcomment}
-\response{Corrected (p.~XX, line~XX).}
+\response{Corrected (p.~18, line~580).}
 
 
 \begin{reviewcomment}{AE.37}
 Line 544. Note that \textquotedblleft{}tMRCA\textquotedblright{} would normally be interpreted as \textquotedblleft{}time to the most recent common ancestor\textquotedblright{}, which refers to the time before present rather than to a reported calendar year.
 \end{reviewcomment}
-\response{We have replaced ``tMRCA'' with ``root date'' in the three places where calendar years are reported in the RSV-A results. We have also specified 2002, the most recent sampling year, as the reference year for converting the estimated root age to a calendar date (p.~XX, lines~XX--XX).}
+\response{We have replaced ``tMRCA'' with ``root date'' in the three places where calendar years are reported in the RSV-A results (p.~19, line~602 and p.~20, lines~607 and~609). We have also specified 2002, the most recent sampling year, as the reference year for converting the estimated root age to a calendar date (pp.~19--20, lines~602--604).}
 
 \begin{reviewcomment}{AE.38}
 Line 548. Please define \textquotedblleft{}SRDT\textquotedblright{}.
 \end{reviewcomment}
-\response{Defined SRDT at first mention in the RSV-A results (p.~XX, lines~XX--XX).}
+\response{Defined SRDT at first mention in the RSV-A results (p.~20, line~608).}
 
 
 \begin{reviewcomment}{AE.39}
 Line 553. Replace \textquotedblleft{}established\textquotedblright{} with \textquotedblleft{}estimated\textquotedblright{}?
 \end{reviewcomment}
-\response{Corrected (p.~XX, line~XX).}
+\response{Corrected (p.~20, line~613).}
 
 
 \begin{reviewcomment}{AE.40}
 Lines 560--572. This section is quite repetitive and can be presented more concisely.
 \end{reviewcomment}
-\response{We have condensed the H3N2 clock-support paragraph by removing repeated statements of the posterior model probabilities while retaining the terminal model probabilities and the distinction between support for relaxation and support for ACLN conditional on relaxation (p.~XX, lines~XX--XX).}
+\response{We have condensed the H3N2 clock-support paragraph by removing repeated statements of the posterior model probabilities while retaining the terminal model probabilities and the distinction between support for relaxation and support for ACLN conditional on relaxation (p.~21, lines~632--637).}
 
 
 \begin{reviewcomment}{AE.41}
 Figure 5. Most of the caption text repeats results that are reported in the main text.
 \end{reviewcomment}
-\response{We have shortened the H3N2 caption by removing repeated numerical results and interpretation.}
+\response{We have shortened the H3N2 caption by removing repeated numerical results and interpretation (now Fig.~4, p.~23).}
 
 
 \commentgroup{Discussion}
@@ -261,15 +257,15 @@ Figure 5. Most of the caption text repeats results that are reported in the main
 \begin{reviewcomment}{AE.42}
 Line 612. Add \textquotedblleft{}model\textquotedblright{} after \textquotedblleft{}substitution and clock\textquotedblright{}?
 \end{reviewcomment}
-\response{Added ``model'' (p.~XX, line~XX).}
+\response{Added ``model'' (p.~24, line~682).}
 
 
 \begin{reviewcomment}{AE.43}
 Line 643. These points echo those that we made in a previous study of rate autocorrelation, where we had considerable difficulty in distinguishing between uncorrelated and autocorrelated clocks using marginal likelihoods (Ho et al. 2015, \textquotedblleft{}Simulating and detecting autocorrelation of molecular evolutionary rates among lineages\textquotedblright{}).
 \end{reviewcomment}
-\response{Thank you for highlighting this connection. We now cite Ho et al. (2015) in the Discussion and relate their finding that rate autocorrelation can be difficult to detect, even with complete taxon sampling, to the remaining clock-model uncertainty in our simulations. We also clarify that the hierarchical mixture represents this uncertainty in posterior model probabilities and propagates it into divergence-time estimates (p.~XX, lines~XX--XX).}
+\response{Thank you for highlighting this connection. We now cite Ho et al.\ (2015a) in the Discussion and relate their finding that rate autocorrelation can be difficult to detect, even with complete taxon sampling, to the remaining clock-model uncertainty in our simulations. We also clarify that the hierarchical mixture represents this uncertainty in posterior model probabilities and propagates it into divergence-time estimates (p.~25, lines~724--729).}
 
 \begin{reviewcomment}{AE.44}
 Line 654. As mentioned in one of my earlier comments above, I don't believe that the rbcL data set necessarily motivated the development of autocorrelated-rate models and was instead merely used as a case study. The motivation behind development of autocorrelated-rate models was a more general biological one.
 \end{reviewcomment}
-\response{Removed the statement that the \textit{rbcL} data set motivated the development of autocorrelated-rate models and revised the related summary of the empirical results (Discussion, p.~XX, lines~XX--XX).}
+\response{Removed the statement that the \textit{rbcL} data set motivated the development of autocorrelated-rate models and revised the related summary of the empirical results (Discussion, p.~25, lines~734--740).}

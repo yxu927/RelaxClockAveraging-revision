@@ -50,6 +50,8 @@
 }
 
 
+
+
 \begin{document}
 \maketitle
 \setstretch{1.15}
@@ -314,6 +316,27 @@ The simulation study addressed two questions. First, we asked whether the analys
 
 Second, we asked whether carrying clock uncertainty through the analysis still allowed accurate estimation of quantities shared across the three clock models. For each replicate, we recorded the posterior median and 95\% highest posterior density interval for the overall substitution rate, root age, and total tree length, and compared these summaries with the true generating values. Recovery was assessed by log-scale estimation error and empirical 95\% interval coverage. Because these quantities are shared across clock models, all summaries were taken from the full model-averaged posterior rather than from model-specific conditional distributions.
 
+\subsection{\texorpdfstring{\revadd{Calibration-sensitivity analyses}}{Calibration-sensitivity analyses}}
+\label{sec:calibration-methods}
+\revadd{%
+We examined calibration sensitivity using three additional simulated
+alignments, each with 30 contemporaneously sampled tips and 1500
+nucleotide sites, one generated under each of the strict, UCLN, and ACLN
+clocks.
+Each alignment was analysed under four calibration settings: a reference
+target-node calibration with its median at the true node age, two
+alternatives with medians shifted to older ages by different amounts,
+and omission of the target calibration.
+For each alignment, the root calibration was unchanged across the four
+settings.
+Each analysis included all three candidate clocks and estimated tree
+topology, node ages, and continuous model parameters.
+We compared model-averaged posterior means and 95\% credible intervals
+with the corresponding summaries conditional on the clock with the
+highest posterior probability in that analysis.
+The simulation design and posterior summaries are provided in
+Supplementary Note~6.%
+}
 
 \subsection{Empirical analyses}
 The four empirical data sets benchmarked different aspects of the method: DENV-4 against standalone evidence-based model comparison, the 31-taxon \textit{rbcL} set of \citet{thorne1998estimating} as a historical benchmark for autocorrelated-rate inference, and RSV-A and H3N2 as contemporary viral applications differing in scale and phylogenetic context. All mixture analyses used the same prior masses as in the simulation study so that strict, UCLN, and \revrep{autocorrelated}{ACLN} \revadd{clocks} each received prior probability $1/3$, with non-clock model components held fixed across clock-model comparisons.
@@ -396,6 +419,27 @@ UCLN           & 100  & 95 & 5 & 0 & 96 & 95 & 92 \\
 \end{tabular}
 \end{adjustbox}
 \end{table}
+
+\subsection{\texorpdfstring{\revadd{Sensitivity to calibration assumptions}}{Sensitivity to calibration assumptions}}
+\label{sec:calibration-results}
+\revadd{%
+Older target calibrations increased the estimated target age in all three
+data sets. Under the larger shift, model-averaged posterior means exceeded
+the true ages by 30.11\%, 64.43\%, and 66.68\% for strict-, UCLN-, and
+ACLN-generated data, respectively; all three 95\% intervals excluded
+the true target age (Supplementary Note~6).
+The strict and ACLN clocks nevertheless retained posterior probabilities
+of 0.965 and 0.998 in their respective data sets.
+For the UCLN-generated data, support changed from 0.571 for UCLN under
+the reference calibration to 0.568 for ACLN under the larger shift.
+Under the smaller shift, estimated UCLN support remained similar (0.568),
+although the target-age mean error changed from $-3.77\%$ to $+29.61\%$.
+Omitting the target calibration gave wider target-age intervals that
+included the true age in all three data sets.
+Differences between model averaging and conditioning on the most
+probable clock depended on the parameter and calibration setting;
+neither approach consistently yielded smaller estimation errors.%
+}
 
 
 \subsection{Nested-sampling benchmark on the DENV-4 data}
@@ -636,7 +680,22 @@ reference estimates and 95\% HPD intervals.%
 
 \section{Discussion}
 
-The hierarchical clock mixture returns posterior support for the strict, UCLN, and \revrep{autocorrelated clocks}{ACLN clocks} within a single Bayesian analysis, separating the strict-versus-relaxed choice from the within-relaxed choice and carrying both uncertainties into shared temporal summaries. Standard model-comparison approaches report support for competing clocks in a separate step from the downstream timescale summaries. The hierarchical mixture returns both within one posterior. When the data are only moderately informative, this avoids committing to a single clock prematurely; when they are strongly informative, the posterior concentrates on one clock family.
+The hierarchical clock mixture returns posterior support for the strict, UCLN, and \revrep{autocorrelated clocks}{ACLN clocks} within a single Bayesian analysis, separating the strict-versus-relaxed choice from the within-relaxed choice and carrying both uncertainties into shared temporal summaries. Standard model-comparison approaches report support for competing clocks in a separate step from the downstream timescale summaries. The hierarchical mixture returns both within one posterior.
+\revdel{%
+When the data are only moderately informative, this avoids committing to a single clock prematurely; when they are strongly informative, the posterior concentrates on one clock family.%
+}
+\revadd{%
+Model averaging propagates uncertainty among the specified clocks into
+estimates of shared parameters. Its effect is small when posterior
+support is concentrated on one clock \citep{duchene2014impact}, or when
+supported clocks yield similar conditional distributions.
+When these distributions differ, conditioning on a single clock omits
+uncertainty associated with model choice.
+Averaging does not necessarily give a wider interval than the selected
+clock, and a narrower interval alone does not establish greater accuracy.
+In the calibration analyses, differences in estimation error depended
+on the parameter and setting.%
+}
 
 At the level of likelihood construction, the approach is analogous in spirit to mixture models that are already familiar in phylogenetics. Discrete-gamma site-rate models marginalise over latent rate categories at each site \citep{yang1994maximum}, and profile-mixture models such as CAT and finite C10--C60 mixtures marginalise over latent site profiles \citep{lartillot2004bayesian,si2008empirical}. Those mixtures average over per-site latent categories within a fixed substitution and clock \revadd{model} specification.
 The present construction instead averages over clock-family alternatives at the whole-tree likelihood level: the strict component does not depend on the branch-rate vector, whereas the relaxed component does. This distinction is what allows the top-level mixture to cross the strict--relaxed boundary without requiring a relaxed-clock prior to put positive mass on exactly equal branch rates.
@@ -678,7 +737,31 @@ Across the four empirical benchmarks, posterior support was concentrated on diff
 In the RSV-A G-gene benchmark, posterior mass concentrated almost entirely on UCLN, while the inferred viral timescale remained close to the estimates reported by \citet{zlateva2004molecular}. The CCD0-MAP summary tree provided a branch-level view of the rate heterogeneity implied by this allocation (Fig.~\ref{fig:rsv2-rate-tree}), making explicit that the earlier evidence against a single-rate molecular clock corresponds here to posterior support for UCLN rather than to diffuse uncertainty across relaxed-clock families.
 On the 245-taxon H3N2 subset, the relaxed class received most posterior mass with support concentrated on \revrep{the autocorrelated family}{ACLN}, and the strict clock retained non-negligible probability; because the subset changes both the data and the clock treatment relative to the published 980-taxon strict-clock analysis of \citet{vaughan2014efficient}, we treat the timescale agreement as a benchmark check rather than a controlled estimate of the effect of clock choice. These examples illustrate that clock-model support and downstream timescale sensitivity are related but not identical \citep{ho2014molecular,duchene2014impact}: a preferred clock model may change while some shared summaries remain robust, and robustness of a particular summary is not itself a reason to fix the clock in advance. 
 
-The current implementation considers three clock families: one strict clock and two relaxed clocks. Many other biologically plausible rate processes are not included. It is also not a mixed-clock generative model in which different regions of the tree can follow different rate processes. The empirical data sets were chosen as benchmarks with distinct inferential roles, not as a broad survey of rate variation across the Tree of Life. \revrep{The simulation study likewise covers only moderately informative data. In those simulations, increasing the amount of data through more sites, more leaves, or higher but non-saturated mutation rates concentrated posterior probability on the generating clock family.}{The simulation study considered two information regimes with the same number of sampled taxa. The additional condition combining shorter alignments with a lower substitution rate produced larger posterior model sets, while retaining the generating clock model in the 95\% set in every replicate.} Averaging over clock families does not make the analysis robust to calibration misspecification: severe misspecification can distort posterior allocation within the relaxed-clock class itself \citep{panchaksaram2025bayesian}.
+The current implementation considers three clock families: one strict clock and two relaxed clocks. Many other biologically plausible rate processes are not included. It is also not a mixed-clock generative model in which different regions of the tree can follow different rate processes. The empirical data sets were chosen as benchmarks with distinct inferential roles, not as a broad survey of rate variation across the Tree of Life. \revrep{The simulation study likewise covers only moderately informative data. In those simulations, increasing the amount of data through more sites, more leaves, or higher but non-saturated mutation rates concentrated posterior probability on the generating clock family.}{The simulation study considered two information regimes with the same number of sampled taxa. The additional condition combining shorter alignments with a lower substitution rate produced larger posterior model sets, while retaining the generating clock model in the 95\% set in every replicate.} 
+\begingroup\raggedright
+\revdel{%
+Averaging over clock families does not make the analysis robust to calibration misspecification: severe misspecification can distort posterior allocation within the relaxed-clock class itself \mbox{\citep{panchaksaram2025bayesian}}.
+}\par
+\endgroup
+\revadd{%
+Model-averaged estimates of divergence times and substitution rates
+remain conditional on the calibration assumptions shared by the
+candidate clocks.
+In our analyses, older target calibrations led to overestimated target
+ages even when the generating clock retained high posterior support.
+In the UCLN-generated data set, the larger calibration shift changed
+the clock with the highest posterior probability from UCLN to ACLN,
+consistent with the sensitivity of clock-model support to calibration
+misspecification reported by \citet{panchaksaram2025bayesian}.
+Calibration sensitivity should therefore be assessed using both model
+probabilities and the posterior distributions of times and rates.
+These sensitivity analyses can be conducted within the hierarchical
+mixture framework by reanalysing the same alignment under alternative
+calibration settings.
+In empirical applications, differences in the resulting posteriors
+indicate sensitivity to calibration assumptions, but do not by themselves
+establish that a particular calibration is incorrect.%
+}
 
 
 Several directions could extend this framework. One is to enlarge the clock-model space to include additional rate processes, such as mixed or additive relaxed clocks \citep{lartillot2016mixed,didelot2021additive}. This extension would require generalising both cross-model operators. The Gibbs update adapts naturally to a $K$-way categorical draw, whereas the current \revrep{UC--AC bridge}{UCLN--ACLN bridge} relies on both relaxed-clock priors being represented through Gaussian latent variables. Extending the bridge to non-Gaussian branch-rate priors would likely require an explicit uniform-quantile parameterisation \citep{li2012model}.

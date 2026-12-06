@@ -1007,6 +1007,215 @@ sample and is therefore not constrained to have the same topology as the
 baseline JTT CCD0-MAP tree.}
   \label{fig:si-rbcl-obama-ccd0}
 \end{figure}
+
+
+\clearpage
+\begingroup
+\ifmarked\color{revblue}\fi
+\section{Supplementary Note 6. Sensitivity to calibration assumptions}
+\label{sec:si-calibration}
+
+\subsection{Simulation and calibration settings}
+
+We simulated three independent nucleotide alignments, one under each of
+the strict, UCLN, and ACLN clocks. Each alignment comprised 1500 sites
+for 30 contemporaneously sampled tips and was generated under JC69 with
+four discrete-gamma rate categories. Time trees were simulated under a
+Yule process conditioned on 30 tips; their root ages were neither fixed
+nor rescaled. The Yule birth rate $\lambda_{\mathrm{Y}}$, gamma shape
+parameter $\alpha$, and overall substitution rate $\mu$ were drawn
+independently as
+\[
+\lambda_{\mathrm{Y}}\sim\mathrm{LogNormal}(\log 0.3,0.6),\qquad
+\alpha\sim\mathrm{LogNormal}(-1.0,0.7),\qquad
+\mu\sim\mathrm{LogNormal}(-3.4,0.5),
+\]
+where lognormal parameters denote the mean and standard deviation on
+the natural-log scale. Discrete-gamma category rates were obtained from
+midpoint quantiles and normalized to have mean one. For the relaxed-clock
+simulations, we set $v=\log(1+0.5^2)$, $\sigma_{\mathrm{U}}=\sqrt{v}$
+for UCLN, and $\nu_{\mathrm{A}}=v/H^*$ for ACLN, where $H^*$ is the true
+root age. For ACLN, the log of the unnormalized root-rate multiplier
+was fixed at zero. Before normalization, the UCLN rate distribution
+had a coefficient of variation of $0.5$, and the accumulated log-rate
+variance along each root-to-tip path under ACLN was $v$. Branch
+rates were then normalized so that their branch-time-weighted mean
+equalled $\mu$; realized variation among branches was not matched
+between data sets.
+
+Before sequence simulation, we selected the non-root internal node
+closest in age to $0.4H^*$ among those with 4--15 descendant tips.
+Its descendant tip set $C$ defined the calibration target, with true
+age $t_C^*$. During inference, $t_C$ was the age of the most recent
+common ancestor of this fixed set of tips; their monophyly was not
+constrained.
+
+Previous simulation studies have examined molecular-clock inference
+under misspecified node-age calibrations
+\citep{duchene2015evaluating,panchaksaram2025bayesian}.
+Here, each alignment was analysed under four calibration settings.
+All specified calibration densities were lognormal with zero offset
+and a log-scale standard deviation of $0.10$.
+For each alignment, the root calibration had median $H^*$ and remained
+unchanged across the four settings. The reference target calibration
+had median $t_C^*$. For the smaller and larger shifts, the target
+calibration median was set to
+\begin{equation}
+m_\delta=t_C^*+\delta(H^*-t_C^*),\qquad
+\delta\in\{0.25,0.50\},
+\label{eq:calibration-shift}
+\end{equation}
+corresponding to shifts towards the root age by one quarter or one
+half of the difference between the true root and target ages.
+The fourth setting omitted the target calibration while retaining
+the root calibration. The calibration densities were combined with
+the Yule tree prior; their specified medians therefore need not equal
+the medians of the resulting marginal priors on node ages
+\citep{duchene2014impact}.
+
+\subsection{Inference and posterior summaries}
+
+All analyses used the hierarchical clock mixture with prior probability
+$1/3$ for each of the strict, UCLN, and ACLN clocks. Tree topology,
+node ages, $\lambda_{\mathrm{Y}}$, $\alpha$, $\mu$, and the relaxed-clock
+dispersion parameters were estimated. Priors for $\lambda_{\mathrm{Y}}$,
+$\alpha$, and $\mu$ matched their generating distributions; the dispersion
+priors were $\sigma_{\mathrm{U}}\sim\mathrm{LogNormal}(-1.1,0.6)$ and
+$\nu_{\mathrm{A}}\sim\mathrm{LogNormal}(-4.0,1.0)$.
+The rate normalization and ACLN root-rate constraint were the same as
+in the simulations.
+
+For each data set and calibration setting, we performed four independent
+Metropolis-coupled MCMC runs, with 20 million iterations per run for data
+generated under the strict and ACLN clocks and 150 million for data
+generated under UCLN. Samples were recorded every 1000 iterations.
+
+
+Posterior clock probabilities were estimated by averaging terminal
+responsibilities over the pooled samples. For each analysis, the clock
+with the highest posterior probability was designated the MAP clock.
+We compared model-averaged summaries with posterior summaries conditional
+on that clock. Model-averaged summaries used equal weights for the
+retained samples. Clock-conditional summaries were obtained from the
+same joint posterior using terminal responsibilities as sample weights
+(Supplementary Note~2), without separate single-clock analyses.
+We report posterior means and shortest contiguous 95\% credible
+intervals computed from the corresponding empirical distributions.
+Relative error was calculated as the posterior mean minus the true
+value, divided by the true value and expressed as a percentage.
+Ages are in simulated time units and rates in substitutions per site
+per time unit.
+
+\subsection{Results}
+
+Across the four calibration settings, posterior support for the
+generating clock was 0.965--0.977 in the data set generated under the
+strict clock and 0.991--0.999 in the ACLN-generated data set
+(Fig.~\ref{fig:calibration-sensitivity}). In the UCLN-generated data set,
+UCLN support was similar under the reference and smaller-shift
+calibrations (0.571 and 0.568), although the relative error of the
+model-averaged posterior mean target age changed from $-3.77\%$ to
+$+29.61\%$. Under the larger shift, ACLN had the highest posterior
+probability (0.568). The model-averaged target-age interval excluded
+the true age under the larger shift in each of the three data sets.
+Omitting the target calibration produced wider model-averaged target-age
+intervals than under the reference calibration, and all three included
+the true age.
+
+Model-averaged and MAP-clock target-age means were similar in the
+data sets generated under the strict and ACLN clocks, where support was
+concentrated on the generating clock. Under the larger shift in the
+UCLN-generated data set, the relative error of the posterior mean
+target age was $+64.43\%$ for model averaging and $+67.63\%$ conditional
+on the MAP clock, ACLN. The corresponding errors were $+10.01\%$ and
+$+8.63\%$ for root age, and $-17.44\%$ and $-16.03\%$ for the overall
+substitution rate (Table~\ref{tab:calibration-ucln-comparison}). Thus,
+neither approach gave posterior means closer to the true values for all
+three parameters in this setting. Because only one alignment was
+simulated under each clock, these results do not estimate
+repeated-simulation coverage or establish general differences in
+accuracy among clock models or between model averaging and model
+selection.
+
+\begin{figure}[htbp]
+\ifmarked\color{revblue}\fi
+\centering
+\includegraphics[width=\textwidth]{figures/calibration.pdf}
+\caption{Calibration sensitivity in three simulated data sets, one
+generated under each clock. \textbf{A--C:} Posterior probabilities of
+the candidate clock models under the four calibration settings.
+\textbf{D--F:} Posterior means and 95\% credible intervals for the target
+MRCA age, divided by its true value. BMA denotes model averaging; MAP
+denotes conditioning on the clock with the highest posterior probability
+in each analysis. The dashed line at one indicates the true target age.
+The same alignment and root calibration were used across the four
+settings within each column.}
+\label{fig:calibration-sensitivity}
+\end{figure}
+
+\begin{table}[htbp]
+\ifmarked\color{revblue}\fi
+\centering
+\caption{Estimates of root age and overall substitution rate for the
+UCLN-generated data set. Entries are posterior means [95\% credible
+intervals] from model averaging or conditioning on the clock with the
+highest posterior probability (MAP). Root ages are in simulated time
+units; rates are in units of $10^{-2}$ substitutions site$^{-1}$ time
+unit$^{-1}$. The true values are $H^*=5.3168$ and
+$\mu^*=1.5267\times10^{-2}$. The MAP clock is UCLN except under the
+larger calibration shift, where it is ACLN.}
+\label{tab:calibration-ucln-comparison}
+
+\begingroup
+\renewcommand{\baselinestretch}{1}
+\fontsize{9}{11}\selectfont
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{tabular}{llrr}
+\toprule
+Parameter & Calibration & Model averaged & MAP clock \\
+\midrule
+$H$ & Reference
+& $5.357\;[4.443,\,6.303]$
+& $5.338\;[4.436,\,6.293]$ \\
+
+& Smaller shift
+& $5.683\;[4.706,\,6.696]$
+& $5.677\;[4.711,\,6.677]$ \\
+
+& Larger shift
+& $5.849\;[4.806,\,6.944]$
+& $5.776\;[4.730,\,6.872]$ \\
+
+& Target omitted
+& $5.211\;[4.243,\,6.220]$
+& $5.197\;[4.234,\,6.207]$ \\
+
+\addlinespace[5pt]
+
+$\mu$ & Reference
+& $1.448\;[1.154,\,1.751]$
+& $1.490\;[1.203,\,1.792]$ \\
+
+& Smaller shift
+& $1.307\;[1.047,\,1.580]$
+& $1.332\;[1.079,\,1.597]$ \\
+
+& Larger shift
+& $1.260\;[0.980,\,1.583]$
+& $1.282\;[0.973,\,1.634]$ \\
+
+& Target omitted
+& $1.540\;[1.158,\,1.960]$
+& $1.584\;[1.196,\,1.998]$ \\
+\bottomrule
+\end{tabular}
+
+\endgroup
+\end{table}
+\clearpage
+\endgroup
 \clearpage
 \bibliographystyle{plainnat}
 \bibliography{references}

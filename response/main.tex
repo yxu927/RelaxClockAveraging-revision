@@ -1,7 +1,7 @@
+% !LW recipe = latexmk
 \documentclass[11pt,a4paper]{article}
 
-% Main file. Compile with pdfLaTeX twice.
-% Fill only \response{...} in comments/*.tex; keep every original comment.
+% Compile with pdfLaTeX twice to resolve the final page count.
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -21,9 +21,10 @@
 \hypersetup{
   pdftitle={Response to the decision letter - USYB-2026-185},
   pdfauthor={Yuan Xu and coauthors},
-  pdfsubject={Response template; decision dated 12 October 2026}
+  pdfsubject={Point-by-point response to the decision of 12 October 2026}
 }
 \urlstyle{same}
+
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.35em}
 \setlength{\emergencystretch}{2em}
@@ -89,18 +90,9 @@
   #2\par\endgroup\nobreak
 }{}
 
-% Leave empty while a reply is pending. For example, once the edit is done:
-% \response{Deleted (p.~X, line~Y).}
-% For a substantive issue, include the answer, evidence, and location here.
 \newcommand{\response}[1]{%
   \par\nobreak\smallskip
-  \noindent\textbf{Response:}\enspace
-  \if\relax\detokenize{#1}\relax
-    \textit{[To be completed.]}%
-  \else
-    #1%
-  \fi
-  \par}
+  \noindent\textbf{Response:}\enspace#1\par}
 
 \newenvironment{reviewnote}{%
   \par\smallskip\begingroup\ignorespaces
@@ -123,8 +115,9 @@ We thank you, Professor Ho, and Reviewer~1 for the careful evaluation of our
 manuscript and the opportunity to revise it.
 
 The comments are reproduced below in their original order, followed by our
-responses. Page and line numbers in the comments refer to the submitted manuscript;
-locations in our responses refer to the marked revised manuscript.
+responses. Page and line numbers in the comments refer to the submitted manuscript.
+Locations in our responses refer to the marked revised manuscript or, where specified,
+to the marked Supplementary Information.
 
 \clearpage
 \reviewsection{Associate Editor: Simon Ho}
