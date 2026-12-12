@@ -19,6 +19,7 @@
 \usepackage{xcolor}
 \usepackage[normalem]{ulem}
 \usepackage[mathlines]{lineno}
+\renewcommand{\linenumberfont}{\normalfont\tiny\sffamily\color{black}}
 
 \definecolor{revblue}{RGB}{0,70,150}
 \definecolor{revred}{RGB}{160,25,35}
@@ -27,7 +28,7 @@
 \markedtrue
 
 \DeclareRobustCommand{\revadd}[1]{%
-  \ifmarked\textcolor{revblue}{#1}\else#1\fi}
+  \ifmarked\leavevmode{\color{revblue}#1}\else#1\fi}
 
 \DeclareRobustCommand{\revdel}[1]{%
   \ifmarked\textcolor{revred}{\sout{#1}}\fi}
@@ -221,7 +222,22 @@ x_b \mid x_{\mathrm{pa}(b)}, \nu_{\mathrm{A}}, T
 \nu_{\mathrm{A}} t_b\right),
 \label{eq:ac_prior}
 \end{equation}
-with $x_{\mathrm{pa}(b)} = x_0$ when the parent node is the root. The mean correction in Equation~\ref{eq:ac_prior} \revrep{preserves the rate scale in the sense that}{ensures that the raw branch-rate multipliers satisfy} $\E[r_b \mid r_{\mathrm{pa}(b)}]=r_{\mathrm{pa}(b)}$.
+\revdel{%
+with $x_{\mathrm{pa}(b)} = x_0$ when the parent node is the root.
+The mean correction in Equation~\ref{eq:ac_prior} preserves the rate
+scale in the sense that
+$\E[r_b \mid r_{\mathrm{pa}(b)}]=r_{\mathrm{pa}(b)}$.%
+}
+\revadd{%
+For branches descending directly from the root,
+$x_{\mathrm{pa}(b)}$ is replaced by $x_0$.
+The transition in Equation~\ref{eq:ac_prior} corresponds to
+Brownian motion with drift on the log scale, or equivalently to
+geometric Brownian motion for the raw rate multipliers.
+The drift correction preserves the expected raw rate multiplier:
+$\E[r_b\mid r_{\mathrm{pa}(b)}]=r_{\mathrm{pa}(b)}$
+before normalisation.%
+}
 \revadd{Unlike the midpoint-based formulation of \citet{thorne1998estimating}, the conditional transition in Equation~\ref{eq:ac_prior} uses the duration of the descendant branch alone. It has the mean-preserving lognormal form used by \citet{kishino2001performance}, but is applied directly to the shared raw branch-rate multipliers, with branch substitution rates given by Equation~\ref{eq:lambda_main} rather than by averaging endpoint node rates.}
 
 Because the likelihood under the relaxed clock depends on $\br$ but not directly on whether $\br$ is interpreted \revrep{under UCLN or the autocorrelated prior}{under the UCLN or ACLN prior}, the within-relaxed comparison amounts to choosing between two prior models on the same parameter vector. In the analyses reported here, the prior weights for the two relaxed-clock models were fixed at $\eta_{\mathrm{UC}}=\eta_{\mathrm{AC}}=1/2$. At any given MCMC state, this gives the conditional posterior probabilities
@@ -319,22 +335,45 @@ Second, we asked whether carrying clock uncertainty through the analysis still a
 \subsection{\texorpdfstring{\revadd{Calibration-sensitivity analyses}}{Calibration-sensitivity analyses}}
 \label{sec:calibration-methods}
 \revadd{%
-We examined calibration sensitivity using three additional simulated
-alignments, each with 30 contemporaneously sampled tips and 1500
-nucleotide sites, one generated under each of the strict, UCLN, and ACLN
-clocks.
-Each alignment was analysed under four calibration settings: a reference
-target-node calibration with its median at the true node age, two
-alternatives with medians shifted to older ages by different amounts,
-and omission of the target calibration.
-For each alignment, the root calibration was unchanged across the four
-settings.
-Each analysis included all three candidate clocks and estimated tree
-topology, node ages, and continuous model parameters.
-We compared model-averaged posterior means and 95\% credible intervals
-with the corresponding summaries conditional on the clock with the
+We examined calibration sensitivity using three simulated alignments,
+one generated under each of the strict, UCLN, and ACLN clocks.
+Each comprised 1500 nucleotide sites from 30 contemporaneously
+sampled tips, simulated under JC69 with four discrete-gamma rate
+categories on a Yule tree.
+Before sequence simulation, we selected the non-root internal node
+closest in age to $0.4H^*$ among those with 4--15 descendant tips,
+where $H^*$ is the true root age.
+Its descendant tip set $C$ defined the calibration target.
+During inference, $t_C$ was the age of the most recent common
+ancestor (MRCA) of this fixed tip set; monophyly was not constrained.
+
+Each alignment was analysed under four calibration settings.
+The reference and two shifted settings each had two calibration
+densities, one on the root and one on the target MRCA; the fourth
+retained only the root calibration.
+All calibration densities were lognormal with zero offset and
+log-scale standard deviation $0.10$.
+The root calibration had median $H^*$ throughout.
+The target-calibration medians were
+$t_C^*+\delta(H^*-t_C^*)$, with $\delta=0$, $0.25$, or $0.50$,
+where $t_C^*$ is the true target age.
+The joint prior on tree topology and node ages combined a Yule
+tree density with these calibration densities.
+The Yule birth rate had prior
+$\log\lambda_{\mathrm{Y}}\sim\mathcal{N}(\log 0.3,0.6^2)$.
+The specified calibration medians therefore need not equal the
+marginal prior medians of the corresponding node ages.
+
+All analyses estimated tree topology, node ages, and continuous
+parameters under the three-clock mixture, with prior probability
+$1/3$ for each clock.
+We compared model-averaged posterior means and 95\% HPD
+intervals with summaries conditional on the clock with the
 highest posterior probability in that analysis.
-The simulation design and posterior summaries are provided in
+Conditional summaries were obtained from the same posterior
+samples using terminal responsibilities as weights, without
+separate single-clock analyses.
+Further simulation and MCMC details are given in
 Supplementary Note~6.%
 }
 
@@ -422,24 +461,38 @@ UCLN           & 100  & 95 & 5 & 0 & 96 & 95 & 92 \\
 
 \subsection{\texorpdfstring{\revadd{Sensitivity to calibration assumptions}}{Sensitivity to calibration assumptions}}
 \label{sec:calibration-results}
+\begingroup
+\setlength{\emergencystretch}{1em}
 \revadd{%
-Older target calibrations increased the estimated target age in all three
-data sets. Under the larger shift, model-averaged posterior means exceeded
-the true ages by 30.11\%, 64.43\%, and 66.68\% for strict-, UCLN-, and
-ACLN-generated data, respectively; all three 95\% intervals excluded
-the true target age (Supplementary Note~6).
-The strict and ACLN clocks nevertheless retained posterior probabilities
-of 0.965 and 0.998 in their respective data sets.
-For the UCLN-generated data, support changed from 0.571 for UCLN under
-the reference calibration to 0.568 for ACLN under the larger shift.
-Under the smaller shift, estimated UCLN support remained similar (0.568),
-although the target-age mean error changed from $-3.77\%$ to $+29.61\%$.
-Omitting the target calibration gave wider target-age intervals that
-included the true age in all three data sets.
-Differences between model averaging and conditioning on the most
-probable clock depended on the parameter and calibration setting;
-neither approach consistently yielded smaller estimation errors.%
+Model-averaged and selected-clock target-age means were similar
+in the strict- and ACLN-generated data sets, where posterior support
+was concentrated on the generating clock (Supplementary Fig.~S5).
+Under the larger calibration shift, model-averaged target-age means
+exceeded the true ages by $30.11\%$, $64.43\%$, and $66.68\%$ in the
+strict-, UCLN-, and ACLN-generated data sets, respectively, and all
+three 95\% HPD intervals excluded the true target age.
+The generating strict and ACLN clocks retained posterior
+probabilities of $0.965$ and $0.998$ under this shift.
+For the UCLN-generated data set, the target-age error conditional
+on the selected ACLN clock was $+67.63\%$, compared with $+64.43\%$
+under model averaging.
+The corresponding errors under model averaging and conditioning
+on ACLN were $+10.01\%$ and $+8.63\%$ for root age, and $-17.44\%$
+and $-16.03\%$ for the overall substitution rate.
+Neither approach yielded smaller absolute errors for all three
+parameters in this setting (Supplementary Note~6.3 and Table~S6).
+
+In the UCLN-generated data set, the most probable clock changed
+from UCLN under the reference calibration ($P_{\mathrm{UC}}=0.571$)
+to ACLN under the larger shift ($P_{\mathrm{AC}}=0.568$).
+Under the smaller shift, UCLN support remained similar
+($P_{\mathrm{UC}}=0.568$), although the model-averaged target-age
+error changed from $-3.77\%$ to $+29.61\%$.
+Omitting the target calibration gave wider model-averaged target-age
+intervals than under the reference calibration, and all three
+included the true age.%
 }
+\par\endgroup
 
 
 \subsection{Nested-sampling benchmark on the DENV-4 data}
@@ -693,6 +746,9 @@ When these distributions differ, conditioning on a single clock omits
 uncertainty associated with model choice.
 Averaging does not necessarily give a wider interval than the selected
 clock, and a narrower interval alone does not establish greater accuracy.
+Posterior model probabilities can be overconfident under model
+misspecification \citep{yang2018bayesian}.
+Averaging with these probabilities does not by itself eliminate this risk.
 In the calibration analyses, differences in estimation error depended
 on the parameter and setting.%
 }
@@ -711,12 +767,37 @@ This pattern reflects the information in the data: when data are informative eno
 }
 
 \revadd{%
-As discussed by \citet{ho2009examination}, rate autocorrelation is biologically plausible when related lineages share inherited determinants of mutation rates, although substitution rates also depend on selection and drift.
-The expected pattern can vary with taxonomic scale: observed rate differences within species may be dominated by stochastic variation, whereas similarities in heritable rate determinants may diminish over deeper divergences.
-\citet{tao2019machine} detected rate autocorrelation in amino-acid and nucleotide data across diverse taxonomic groups, including third codon positions and mitochondrial and nuclear sequences.
-Their estimates under an autocorrelated model also suggested variation in its degree among data sets and clades.
-Rate autocorrelation therefore has both a biological rationale and broad empirical support.
-Whether an autocorrelated model is supported over alternative rate processes remains an empirical question for the taxonomic scale and sequence class under study.%
+The causes and consequences of substitution rate variation are a major
+area of investigation in molecular evolution
+\citep{bromham2009why,lanfear2010watching}.
+Whether rate autocorrelation is biologically plausible depends on
+the system under study \citep{ho2009examination}.
+Related lineages may share inherited determinants of substitution
+rate, providing a biological basis for autocorrelated clocks.
+These determinants include life-history traits that influence
+mutation rates. For example, per-generation germline mutation rates
+in vertebrates are associated with generation time and age at
+maturity \citep{bergeron2023evolution}.
+Substitution rates also depend on selection and genetic drift,
+and have been associated with body size, generation time and
+environmental temperature
+\citep{bromham1996determinants,lartillot2011phylogenetic,ivan2022temperature}.
+The relative rates of mitochondrial and nuclear sequence evolution
+also vary among animal taxa \citep{allio2017large}.
+Similarities in these rate determinants may diminish as lineages
+diverge, and the detection of rate autocorrelation can depend on
+evolutionary timescale and taxon sampling \citep{ho2009examination}.
+Empirical analyses have not always detected autocorrelation.
+For example, in a UCLN analysis of the marsupial data set of
+\citet{amrinemadsen2003nuclear}, the 95\% HPD interval for parent--child
+rate covariance included zero \citep{drummond2006relaxed}.
+Our framework assesses evidence for rate autocorrelation by
+estimating posterior support for the strict, UCLN and ACLN clocks,
+complementing machine-learning tests such as CorrTest
+\citep{tao2019machine}.
+Applying these comparisons across taxonomic groups and sequence
+classes could help establish where autocorrelated rate evolution
+is supported.%
 }
 
 \revadd{%

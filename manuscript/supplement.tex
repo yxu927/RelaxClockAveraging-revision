@@ -1,7 +1,4 @@
 
-% Supplementary Information for the MBE / Systematic Biology-style methods manuscript.
-% This file carries the full technical account so that the main text can remain readable.
-% Assumes your project bibliography is provided separately as references.bib.
 
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
@@ -165,6 +162,13 @@ The factor $1/r_b$ is the Jacobian of the log transformation.
 \right).
 \label{eq:si_acl}
 \end{equation}
+\revadd{%
+This is the transition distribution of Brownian motion with drift
+$-\nu_{\mathrm{A}}/2$ and variance rate $\nu_{\mathrm{A}}$
+on the log scale.
+With $x_0=0$, the prior mean of every raw multiplier is one
+before normalisation.%
+}
 For branches immediately descending from the root, $\log r_{\mathrm{pa}(b)}$ is replaced by $x_0$. The mean correction ensures
 \begin{equation}
 \E[r_b \mid r_{\mathrm{pa}(b)}]=r_{\mathrm{pa}(b)},
@@ -344,15 +348,10 @@ downweights states in which that family is inactive---where the corresponding
 parameter is effectively a draw from its prior---so the conditional mean is
 informed almost entirely by states in which the family is active.
 
-We report only this responsibility-weighted conditional mean for
-submodel-specific parameters. We do not summarise them by weighted medians or
-weighted credible intervals: because the responsibilities are unequal across
-states, the weighted sample has a reduced effective sample size, and weighted
-quantiles are less well justified than the weighted mean. When one
-relaxed-clock family carries almost all posterior support---for example UCLN in
-the RSV-A analysis, where $P_{\mathrm{UC}}\approx0.99$---the responsibilities are
-effectively uniform and the conditional summary reduces to an ordinary posterior
-summary restricted to that family.
+We report responsibility-weighted conditional means for
+submodel-specific parameters. For the RSV-A analysis, we also
+report a 95\% HPD interval for the UCLN standard deviation
+$\sigma_{\mathrm{U}}$.
 
 
 
@@ -405,7 +404,7 @@ same terminal prior masses and inference priors as in the empirical analyses.
 \subsection{LPhy simulation script}
 
 Each replicate dataset was generated using LPhyStudio within the
-LinguaPhylo framework \citep{drummond2023linguaphylo}. Listing~S1 gives the
+LinguaPhylo framework \citep{drummond2023linguaphylo}. Listing~\ref{lst:lphy-sim} gives the
 common prior-predictive template for the hierarchical clock model. For the
 stratified simulation study reported in the main text, however, the terminal
 clock family was fixed within each simulation stratum rather than drawn from
@@ -417,7 +416,7 @@ the relaxed component with the within-relaxed indicator fixed to the
 All continuous parameters were drawn from the same conditional priors used in
 the corresponding component of the inference model.
 
-Thus Listing~S1 should be read as the common model template, not as a literal
+Thus Listing~\ref{lst:lphy-sim} should be read as the common model template, not as a literal
 single prior-predictive script in which the terminal family was randomly drawn
 for the 300 stratified validation replicates.
 \begin{lstlisting}[
@@ -1099,8 +1098,9 @@ on that clock. Model-averaged summaries used equal weights for the
 retained samples. Clock-conditional summaries were obtained from the
 same joint posterior using terminal responsibilities as sample weights
 (Supplementary Note~2), without separate single-clock analyses.
-We report posterior means and shortest contiguous 95\% credible
-intervals computed from the corresponding empirical distributions.
+We report posterior means and 95\% HPD intervals, estimated as the
+shortest contiguous intervals containing 95\% of the posterior mass
+in the corresponding empirical distributions.
 Relative error was calculated as the posterior mean minus the true
 value, divided by the true value and expressed as a percentage.
 Ages are in simulated time units and rates in substitutions per site
@@ -1144,7 +1144,7 @@ selection.
 \caption{Calibration sensitivity in three simulated data sets, one
 generated under each clock. \textbf{A--C:} Posterior probabilities of
 the candidate clock models under the four calibration settings.
-\textbf{D--F:} Posterior means and 95\% credible intervals for the target
+\textbf{D--F:} Posterior means and 95\% HPD intervals for the target
 MRCA age, divided by its true value. BMA denotes model averaging; MAP
 denotes conditioning on the clock with the highest posterior probability
 in each analysis. The dashed line at one indicates the true target age.
@@ -1157,7 +1157,7 @@ settings within each column.}
 \ifmarked\color{revblue}\fi
 \centering
 \caption{Estimates of root age and overall substitution rate for the
-UCLN-generated data set. Entries are posterior means [95\% credible
+UCLN-generated data set. Entries are posterior means [95\% HPD
 intervals] from model averaging or conditioning on the clock with the
 highest posterior probability (MAP). Root ages are in simulated time
 units; rates are in units of $10^{-2}$ substitutions site$^{-1}$ time

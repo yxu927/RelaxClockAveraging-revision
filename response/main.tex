@@ -1,7 +1,6 @@
 % !LW recipe = latexmk
 \documentclass[11pt,a4paper]{article}
 
-% Compile with pdfLaTeX twice to resolve the final page count.
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -51,19 +50,13 @@
   \section*{#1}%
   \addcontentsline{toc}{section}{#1}}
 
-% Delay a group heading until its first comment, so it never stands alone
-% at the bottom of a page.
 \newcommand{\pendingreviewgroup}{}
 \newcommand{\commentgroup}[1]{\gdef\pendingreviewgroup{#1}}
 \newsavebox{\reviewmeasure}
 \newlength{\reviewspace}
 
-% One block per original comment; no boxes, extra columns, or duplicated
-% "Changes in the manuscript" fields. Long comments may continue on a new page.
 \NewDocumentEnvironment{reviewcomment}{m +b}{%
   \par\addvspace{0.75\baselineskip}%
-  % Reserve space for the original comment and the first response line.
-  % Substantive responses can continue naturally across pages.
   \setbox\reviewmeasure=\vbox{%
     \hsize=\linewidth
     \parindent=0pt\parskip=0.35em
