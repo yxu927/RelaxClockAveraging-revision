@@ -67,7 +67,7 @@
 \revrep{Here we introduce a hierarchical clock-mixture framework, implemented as the open-source RelaxClockAveraging package for BEAST 2, that separates two questions that are often conflated in clock comparison: whether branch-specific rate variation is needed at all, and, if it is, whether that variation is better described as uncorrelated or autocorrelated. The method averages analytically between strict and relaxed clocks at the top level and then compares UCLN and autocorrelated models within the relaxed class on a shared branch-rate vector, returning posterior probabilities for all three clock families together with model-averaged summaries for parameters shared across them.}{Here we introduce a hierarchical clock-mixture framework, implemented as the open-source RelaxClockAveraging package for BEAST 2, that separates two questions: whether there is branch-specific rate variation and, if so, whether it is uncorrelated or autocorrelated. The method averages analytically between strict- and relaxed-clock likelihoods at the top level and compares UCLN and ACLN priors on a shared branch-rate vector within the relaxed class, returning posterior probabilities for all three models together with model-averaged summaries of shared parameters.}
 \revrep{In stratified simulations, the generating clock family was retained in the 95\% posterior model set in all replicates, while model-averaged estimates of the overall substitution rate, root age, and tree length remained accurate.}{In stratified simulations, the generating clock model was retained in the 95\% posterior model set in all replicates, while model-averaged estimates of the overall substitution rate, root age and tree length remained accurate.}
 \revrep{On a DENV-4 benchmark, the mixture reproduced the higher-effort nested-sampling ranking of clock families while avoiding the extreme run-to-run variability of independent marginal-likelihood estimates. On empirical benchmarks, the method recovered strong support for the autocorrelated clock on the classical 31-taxon chloroplast \textit{rbcL} data set. On an RSV-A G-gene data set it concentrated virtually all posterior support on UCLN while preserving the established RSV-A timescale. On a 245-taxon structured-coalescent H3N2 dataset it assigned most posterior mass to the relaxed-clock class, with support within that class concentrated on the autocorrelated family, and the inferred timescale remained consistent with the published estimate.}{On one empirical benchmark, the mixture reproduced the qualitative clock-model ranking from higher-effort nested sampling. Across the four empirical data sets, support ranged from near-exclusive preference for one clock model to uncertainty among alternatives, and two viral applications yielded model-averaged timescales close to published estimates.}
-These results show that clock-model support and downstream timescale sensitivity are related but not identical.
+\revrep{These results show that clock-model support and downstream timescale sensitivity are related but not identical.}{In calibration-sensitivity simulations, misspecified node calibrations biased model-averaged ages and could shift clock-model support.}
 \revrep{Single-clock dating analyses can still be adequate, but fixing a clock model should be justified by posterior support rather than treated as a default assumption.}{The framework quantifies uncertainty among candidate clock models and propagates it into divergence-time estimates within a single Bayesian analysis.}
 \end{abstract}
 
@@ -358,19 +358,20 @@ The root calibration had median $H^*$ throughout.
 The target-calibration medians were
 $t_C^*+\delta(H^*-t_C^*)$, with $\delta=0$, $0.25$, or $0.50$,
 where $t_C^*$ is the true target age.
-The joint prior on tree topology and node ages combined a Yule
-tree density with these calibration densities.
 The Yule birth rate had prior
 $\log\lambda_{\mathrm{Y}}\sim\mathcal{N}(\log 0.3,0.6^2)$.
-The specified calibration medians therefore need not equal the
-marginal prior medians of the corresponding node ages.
+The joint prior on tree topology and node ages combined a Yule
+tree density with these calibration densities, so the specified
+calibration medians need not equal the marginal prior medians of
+the corresponding node ages.
 
 All analyses estimated tree topology, node ages, and continuous
 parameters under the three-clock mixture, with prior probability
 $1/3$ for each clock.
 We compared model-averaged posterior means and 95\% HPD
 intervals with summaries conditional on the clock with the
-highest posterior probability in that analysis.
+highest posterior probability in that analysis, which we call the
+maximum a posteriori (MAP) clock.
 Conditional summaries were obtained from the same posterior
 samples using terminal responsibilities as weights, without
 separate single-clock analyses.
@@ -379,7 +380,7 @@ Supplementary Note~6.%
 }
 
 \subsection{Empirical analyses}
-The four empirical data sets benchmarked different aspects of the method: DENV-4 against standalone evidence-based model comparison, the 31-taxon \textit{rbcL} set of \citet{thorne1998estimating} as a historical benchmark\revdel{ for autocorrelated-rate inference}, and RSV-A and H3N2 as contemporary viral applications differing in scale and phylogenetic context. All mixture analyses used the same prior masses as in the simulation study so that strict, UCLN, and \revrep{autocorrelated}{ACLN} \revadd{clocks} each received prior probability $1/3$, with non-clock model components held fixed across clock-model comparisons.
+The four empirical data sets benchmarked different aspects of the method: DENV-4 against standalone evidence-based model comparison, the 31-taxon \textit{rbcL} set of \citet{thorne1998estimating} as a historical \revrep{benchmark for autocorrelated-rate inference}{case study}, and RSV-A and H3N2 as contemporary viral applications differing in scale and phylogenetic context. All mixture analyses used the same prior masses as in the simulation study so that strict, UCLN, and \revrep{autocorrelated}{ACLN} \revadd{clocks} each received prior probability $1/3$, with non-clock model components held fixed across clock-model comparisons.
 
 
 For \revadd{dengue virus serotype 4 (}DENV-4\revadd{)}, we analysed the 17-\revrep{taxon}{tip} serially sampled envelope-gene alignment (1485 bp) spanning 1956--1994 compiled by \citet{rambaut2000estimating} from the Dengue-4 sequences of \citet{lanciotti1997molecular}, with one recombinant sequence identified by \citet{worobey1999widespread} omitted. We used an HKY site model with estimated base frequencies, four-category discrete-gamma rate heterogeneity, and a constant-size coalescent tree prior. We additionally fitted standalone strict-clock, UCLN, and \revrep{autocorrelated analyses}{ACLN analyses}
@@ -465,33 +466,36 @@ UCLN           & 100  & 95 & 5 & 0 & 96 & 95 & 92 \\
 \begingroup
 \setlength{\emergencystretch}{1em}
 \revadd{%
-Model-averaged and selected-clock target-age means were similar
-in the strict- and ACLN-generated data sets, where posterior support
-was concentrated on the generating clock (Supplementary Fig.~S5).
 Under the larger calibration shift, model-averaged target-age means
-exceeded the true ages by $30.11\%$, $64.43\%$, and $66.68\%$ in the
+exceeded the true ages by $30.1\%$, $64.4\%$, and $66.7\%$ in the
 strict-, UCLN-, and ACLN-generated data sets, respectively, and all
-three 95\% HPD intervals excluded the true target age.
-The generating strict and ACLN clocks retained posterior
-probabilities of $0.965$ and $0.998$ under this shift.
-For the UCLN-generated data set, the target-age error conditional
-on the selected ACLN clock was $+67.63\%$, compared with $+64.43\%$
-under model averaging.
-The corresponding errors under model averaging and conditioning
-on ACLN were $+10.01\%$ and $+8.63\%$ for root age, and $-17.44\%$
-and $-16.03\%$ for the overall substitution rate.
-Neither approach yielded smaller absolute errors for all three
-parameters in this setting (Supplementary Note~6.3 and Table~S6).
-
-In the UCLN-generated data set, the most probable clock changed
-from UCLN under the reference calibration ($P_{\mathrm{UC}}=0.571$)
-to ACLN under the larger shift ($P_{\mathrm{AC}}=0.568$).
-Under the smaller shift, UCLN support remained similar
-($P_{\mathrm{UC}}=0.568$), although the model-averaged target-age
-error changed from $-3.77\%$ to $+29.61\%$.
+three 95\% HPD intervals excluded the true target age
+(Supplementary Fig.~S5).
 Omitting the target calibration gave wider model-averaged target-age
 intervals than under the reference calibration, and all three
-included the true age.%
+intervals included the true age.
+
+Clock-model support was stable in the strict- and ACLN-generated
+data sets, where the generating clocks retained posterior
+probabilities of $0.965$ and $0.998$, respectively, under the larger
+shift.
+In the UCLN-generated data set, UCLN support was similar under the
+reference and smaller-shift calibrations ($P_{\mathrm{UC}}=0.571$
+and $0.568$), although the model-averaged target-age error changed
+from $-3.8\%$ to $+29.6\%$.
+Under the larger shift, ACLN became the MAP clock
+($P_{\mathrm{AC}}=0.568$).
+
+Model-averaged and MAP-clock target-age means were similar in the
+strict- and ACLN-generated data sets, where posterior support was
+concentrated on the generating clock.
+In the UCLN-generated data set under the larger shift, the target-age
+error was $+64.4\%$ under model averaging and $+67.6\%$ conditional
+on the MAP clock, ACLN.
+The corresponding errors were $+10.0\%$ and $+8.6\%$ for root age,
+and $-17.4\%$ and $-16.0\%$ for the overall substitution rate.
+Neither approach yielded smaller absolute errors for all three
+parameters in this setting (Supplementary Note~6.3 and Table~S6).%
 }
 \par\endgroup
 
@@ -741,17 +745,19 @@ When the data are only moderately informative, this avoids committing to a singl
 \revadd{%
 Model averaging propagates uncertainty among the specified clocks into
 estimates of shared parameters. Its effect is small when posterior
-support is concentrated on one clock \citep{duchene2014impact}, or when
-supported clocks yield similar conditional distributions.
-When these distributions differ, conditioning on a single clock omits
-uncertainty associated with model choice.
-Averaging does not necessarily give a wider interval than the selected
-clock, and a narrower interval alone does not establish greater accuracy.
-Posterior model probabilities can be overconfident under model
-misspecification \citep{yang2018bayesian}.
-Averaging with these probabilities does not by itself eliminate this risk.
-In the calibration analyses, differences in estimation error depended
-on the parameter and setting.%
+support is concentrated on one clock \citep{duchene2014impact} or when
+the supported clocks yield similar conditional distributions; when
+these distributions differ, conditioning on a single selected clock
+omits the uncertainty associated with that choice.
+Averaging need not give a wider interval than the selected clock, and
+a narrower interval alone does not establish greater accuracy.
+Nor does averaging protect against misspecification: posterior model
+probabilities can be overconfident when the candidate models are
+misspecified \citep{yang2018bayesian}, and averaging with these
+probabilities does not by itself remove this risk.
+In the UCLN-generated calibration analysis under the larger shift,
+model averaging gave the closer target-age estimate, whereas
+conditioning on the MAP clock gave closer root-age and rate estimates.%
 }
 
 At the level of likelihood construction, the approach is analogous in spirit to mixture models that are already familiar in phylogenetics. Discrete-gamma site-rate models marginalise over latent rate categories at each site \citep{yang1994maximum}, and profile-mixture models such as CAT and finite C10--C60 mixtures marginalise over latent site profiles \citep{lartillot2004bayesian,si2008empirical}. Those mixtures average over per-site latent categories within a fixed substitution and clock \revadd{model} specification.
@@ -768,26 +774,27 @@ This pattern reflects the information in the data: when data are informative eno
 }
 
 \revadd{%
-The causes and consequences of substitution rate variation are a major
-area of investigation in molecular evolution
-\citep{bromham2009why,lanfear2010watching}.
-Whether rate autocorrelation is biologically plausible depends on
-the system under study \citep{ho2009examination}.
-Related lineages may share inherited determinants of substitution
-rate, providing a biological basis for autocorrelated clocks.
-These determinants include life-history traits that influence
-mutation rates. For example, per-generation germline mutation rates
-in vertebrates are associated with generation time and age at
-maturity \citep{bergeron2023evolution}.
-Substitution rates also depend on selection and genetic drift,
-and have been associated with body size, generation time and
-environmental temperature
-\citep{bromham1996determinants,lartillot2011phylogenetic,ivan2022temperature}.
-The relative rates of mitochondrial and nuclear sequence evolution
-also vary among animal taxa \citep{allio2017large}.
-Similarities in these rate determinants may diminish as lineages
-diverge, and the detection of rate autocorrelation can depend on
-evolutionary timescale and taxon sampling \citep{ho2009examination}.
+Substitution rates vary among lineages for many reasons
+\citep{bromham2009why,lanfear2010watching}, and whether this variation
+is generally autocorrelated remains an open question
+\citep{ho2009examination}.
+Life-history traits such as generation time, age at maturity and body
+size, and environmental factors such as temperature, have been
+associated with variation in germline mutation rates and substitution
+rates
+\citep{bromham1996determinants,lartillot2011phylogenetic,bergeron2023evolution,ivan2022temperature};
+substitution rates also depend on selection and genetic drift.
+Because many of these determinants are inherited, closely related
+lineages may have similar rates, which provides a biological basis for
+autocorrelated clocks.
+These similarities may diminish as lineages diverge, so the detection
+of autocorrelation can depend on evolutionary timescale and taxon
+sampling \citep{ho2009examination}.
+The degree of autocorrelation may also differ among data types, such
+as amino-acid sequences, third codon positions, and mitochondrial
+versus nuclear sequences \citep{tao2019machine}; for example, the
+relative rates of mitochondrial and nuclear sequence evolution vary
+among animal taxa \citep{allio2017large}.
 Empirical analyses have not always detected autocorrelation.
 For example, in a UCLN analysis of the marsupial data set of
 \citet{amrinemadsen2003nuclear}, the 95\% HPD interval for parent--child
@@ -796,9 +803,8 @@ Our framework assesses evidence for rate autocorrelation by
 estimating posterior support for the strict, UCLN and ACLN clocks,
 complementing machine-learning tests such as CorrTest
 \citep{tao2019machine}.
-Applying these comparisons across taxonomic groups and sequence
-classes could help establish where autocorrelated rate evolution
-is supported.%
+Applying it across taxonomic groups, timescales and data types could
+help establish where autocorrelated rate evolution is supported.%
 }
 
 \revadd{%
