@@ -34,6 +34,8 @@
 
 \newif\ifmarked
 \markedtrue
+% Build the clean version with: latexmk -pdf -jobname=<name>-clean -usepretex="\def\cleanversion{}" <name>
+\ifdefined\cleanversion\markedfalse\fi
 
 \DeclareRobustCommand{\revadd}[1]{%
   \ifmarked\textcolor{revblue}{#1}\else#1\fi}

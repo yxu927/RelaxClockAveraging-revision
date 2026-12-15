@@ -26,6 +26,8 @@
 
 \newif\ifmarked
 \markedtrue
+% Build the clean version with: latexmk -pdf -jobname=<name>-clean -usepretex="\def\cleanversion{}" <name>
+\ifdefined\cleanversion\markedfalse\fi
 
 \DeclareRobustCommand{\revadd}[1]{%
   \ifmarked\leavevmode{\color{revblue}#1}\else#1\fi}
@@ -49,13 +51,12 @@
 \normalsize $^4$ Department of Physics, University of Auckland, Auckland, New Zealand\\
 \normalsize $^5$ School of Computer Science, University of Auckland, Auckland, New Zealand
 }
+\date{\phantom{December 15, 2026}} % blank, but keeps the page layout that the response locators refer to
 
 
 
 
 \begin{document}
-\maketitle
-\setstretch{1.15}
 \maketitle
 \setstretch{1.15}
 \linenumbers
@@ -378,7 +379,7 @@ Supplementary Note~6.%
 }
 
 \subsection{Empirical analyses}
-The four empirical data sets benchmarked different aspects of the method: DENV-4 against standalone evidence-based model comparison, the 31-taxon \textit{rbcL} set of \citet{thorne1998estimating} as a historical benchmark for autocorrelated-rate inference, and RSV-A and H3N2 as contemporary viral applications differing in scale and phylogenetic context. All mixture analyses used the same prior masses as in the simulation study so that strict, UCLN, and \revrep{autocorrelated}{ACLN} \revadd{clocks} each received prior probability $1/3$, with non-clock model components held fixed across clock-model comparisons.
+The four empirical data sets benchmarked different aspects of the method: DENV-4 against standalone evidence-based model comparison, the 31-taxon \textit{rbcL} set of \citet{thorne1998estimating} as a historical benchmark\revdel{ for autocorrelated-rate inference}, and RSV-A and H3N2 as contemporary viral applications differing in scale and phylogenetic context. All mixture analyses used the same prior masses as in the simulation study so that strict, UCLN, and \revrep{autocorrelated}{ACLN} \revadd{clocks} each received prior probability $1/3$, with non-clock model components held fixed across clock-model comparisons.
 
 
 For \revadd{dengue virus serotype 4 (}DENV-4\revadd{)}, we analysed the 17-\revrep{taxon}{tip} serially sampled envelope-gene alignment (1485 bp) spanning 1956--1994 compiled by \citet{rambaut2000estimating} from the Dengue-4 sequences of \citet{lanciotti1997molecular}, with one recombinant sequence identified by \citet{worobey1999widespread} omitted. We used an HKY site model with estimated base frequencies, four-category discrete-gamma rate heterogeneity, and a constant-size coalescent tree prior. We additionally fitted standalone strict-clock, UCLN, and \revrep{autocorrelated analyses}{ACLN analyses}
@@ -554,7 +555,7 @@ denote individual replicate runs or triplets, and diamonds denote mean
 \end{figure}
 
 
-\subsection{The 31-taxon \textit{rbcL} benchmark for autocorrelated-rate inference}
+\subsection{\texorpdfstring{The 31-taxon \textit{rbcL} benchmark\revdel{ for autocorrelated-rate inference}}{The 31-taxon rbcL benchmark}}
 
 Under the baseline JTT amino-acid analysis, the 31-taxon chloroplast \textit{rbcL} benchmark showed strong support for \revrep{the autocorrelated clock}{ACLN}. Posterior probability was concentrated almost entirely on \revrep{the autocorrelated model}{ACLN} ($P_{\mathrm{AC}} = 0.968$), with only minor support for UCLN ($P_{\mathrm{UC}} = 0.032$). \revdel{%
 This result is important less as a new biological claim than as a historical check on the method: the data set was originally used to illustrate autocorrelated rate evolution, and the present analysis shows that allowing the strict, UCLN, and autocorrelated clocks to compete within a single posterior framework retains that classical signal.%
