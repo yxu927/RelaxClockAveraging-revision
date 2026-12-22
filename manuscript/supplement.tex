@@ -128,7 +128,7 @@ Thus the terminal prior model masses are
 \]
 With \(w_{\mathrm{S}}=1/3\), \(w_{\mathrm{R}}=2/3\), and
 \(\eta_{\mathrm{UC}}=\eta_{\mathrm{AC}}=1/2\), the three terminal clock
-families have equal prior mass.
+\revrep{families}{models} have equal prior mass.
 \subsection{Uncorrelated lognormal prior}
 
 Under \revrep{the uncorrelated lognormal clock}{UCLN} \citep{drummond2006relaxed},
@@ -226,9 +226,9 @@ The indicator changes only the prior on the (shared) rate vector $\br$ and there
 Because the top-level strict-versus-relaxed indicator is marginalised
 analytically, posterior support for the strict and relaxed superclasses is
 recovered from the iteration-wise conditional probabilities of each clock
-family. We refer to these per-state conditional probabilities as
+\revrep{family}{model}. We refer to these per-state conditional probabilities as
 responsibilities (sensu \citealp{bishop2006pattern}): at each MCMC state, the responsibility of a clock
-family is the posterior probability that this family is the active one, given
+\revrep{family}{model} is the posterior probability that this \revrep{family}{model} is the active one, given
 the current continuous parameters.
 At retained iteration $m$,
 let $L^{(m)}_{\mathrm{S}}$ and
@@ -300,7 +300,7 @@ each retained state and has lower Monte Carlo variance.
 
 \subsection{Bayes factors under equal and unequal prior masses}
 
-Under the family-balanced prior calibration,
+Under the \revrep{family}{model}-balanced prior calibration,
 \begin{equation}
 \Pr(M_{\mathrm{S}})=\Pr(M_{\mathrm{UC}})=\Pr(M_{\mathrm{AC}})=\frac{1}{3}.
 \label{eq:si_equalmass}
@@ -321,7 +321,7 @@ BF_{ij}
 {\Pr(M_i) / \Pr(M_j)}.
 \label{eq:si_bf_general}
 \end{equation}
-For numerical stability, especially when posterior support for one family is close to zero, Bayes factors should be evaluated on the log scale.
+For numerical stability, especially when posterior support for one \revrep{family}{model} is close to zero, Bayes factors should be evaluated on the log scale.
 
 
 
@@ -346,14 +346,17 @@ each submodel is estimated as
      {\sum_{m=1}^{N_{\mathrm{iter}}} p_{\mathrm{AC}}^{(m)}}.
 \]
 Weighting by $p_{\mathrm{UC}}^{(m)}$ (respectively $p_{\mathrm{AC}}^{(m)}$)
-downweights states in which that family is inactive---where the corresponding
+downweights states in which that \revrep{family}{model} is inactive---where the corresponding
 parameter is effectively a draw from its prior---so the conditional mean is
-informed almost entirely by states in which the family is active.
+informed almost entirely by states in which the \revrep{family}{model} is active.
 
 We report responsibility-weighted conditional means for
 submodel-specific parameters. For the RSV-A analysis, we also
 report a 95\% HPD interval for the UCLN standard deviation
 $\sigma_{\mathrm{U}}$.
+\revadd{For the H3N2 analysis, clock-conditional posterior medians and 95\%
+HPD intervals for the overall substitution rate were obtained from the
+same responsibility-weighted posterior samples (main text, Fig.~4).}
 
 
 
@@ -367,8 +370,8 @@ using a stratified design. The purpose of the simulation study was to validate
 implementation correctness and posterior calibration under the model class
 used for inference, rather than to assess robustness to model
 misspecification. We generated 100 replicate alignments under each of the
-three terminal clock families: strict, UCLN, and \revrep{autocorrelated}{ACLN}. Thus the
-terminal clock family was fixed within each simulation stratum, while the
+three terminal clock \revrep{families}{models}: strict, UCLN, and \revrep{autocorrelated}{ACLN}. Thus the
+terminal clock \revrep{family}{model} was fixed within each simulation stratum, while the
 continuous parameters were drawn from the same conditional priors used in the
 corresponding component of the inference model.
 
@@ -409,7 +412,7 @@ Each replicate dataset was generated using LPhyStudio within the
 LinguaPhylo framework \citep{drummond2023linguaphylo}. Listing~\ref{lst:lphy-sim} gives the
 common prior-predictive template for the hierarchical clock model. For the
 stratified simulation study reported in the main text, however, the terminal
-clock family was fixed within each simulation stratum rather than drawn from
+clock \revrep{family}{model} was fixed within each simulation stratum rather than drawn from
 the top-level model prior. Specifically, strict-clock replicates used the
 strict likelihood component, UCLN replicates used the relaxed component with
 the within-relaxed indicator fixed to UCLN, and \revrep{autocorrelated}{ACLN} replicates used
@@ -419,7 +422,7 @@ All continuous parameters were drawn from the same conditional priors used in
 the corresponding component of the inference model.
 
 Thus Listing~\ref{lst:lphy-sim} should be read as the common model template, not as a literal
-single prior-predictive script in which the terminal family was randomly drawn
+single prior-predictive script in which the terminal \revrep{family}{model} was randomly drawn
 for the 300 stratified validation replicates.
 \begin{lstlisting}[
   language=Java,
@@ -485,7 +488,7 @@ model {
 }
 \end{lstlisting}
 
-The two-level indicator structure (\texttt{i\_top} and \texttt{i\_relax}) reflects the hierarchical mixture described in the main text: $i_{\mathrm{top}} \in \{0,1\}$ selects between the strict and relaxed families, and the subordinate draw $i_{\mathrm{relax}} \in \{0,1\}$ is relevant only when the relaxed family is active. Branch rates are assembled by \texttt{SVSRawBranchRates}, which routes to either the \revrep{uncorrelated lognormal}{UCLN} or the \revrep{autocorrelated lognormal}{ACLN} process according to \texttt{i\_relax}, and then rescaled to the specified global mean rate by \texttt{SharedRatesClock}. Sequence data are generated from the mixture distribution \texttt{MixturePhyloCTMC}, which selects the active likelihood component via \texttt{i\_top}. The deterministic nodes \texttt{length} and \texttt{height} record the true tree length and root age for use in subsequent coverage assessment.
+The two-level indicator structure (\texttt{i\_top} and \texttt{i\_relax}) reflects the hierarchical mixture described in the main text: $i_{\mathrm{top}} \in \{0,1\}$ selects between the strict and relaxed \revrep{families}{models}, and the subordinate draw $i_{\mathrm{relax}} \in \{0,1\}$ is relevant only when the relaxed \revrep{family}{model} is active. Branch rates are assembled by \texttt{SVSRawBranchRates}, which routes to either the \revrep{uncorrelated lognormal}{UCLN} or the \revrep{autocorrelated lognormal}{ACLN} process according to \texttt{i\_relax}, and then rescaled to the specified global mean rate by \texttt{SharedRatesClock}. Sequence data are generated from the mixture distribution \texttt{MixturePhyloCTMC}, which selects the active likelihood component via \texttt{i\_top}. The deterministic nodes \texttt{length} and \texttt{height} record the true tree length and root age for use in subsequent coverage assessment.
 
 \subsection{Additional simulation condition (shallower, lower-information)}
 
@@ -562,7 +565,7 @@ $\mu \sim \mathrm{LogNormal}(-5,0.5)$ and shortened alignments to 600
 nucleotides, lowering the median mean-rate-scaled root age from $\mu H = 0.50$
 in the main study\revdel{ (Figure~2 in the main text)} to $\mu H = 0.10$. Reducing the
 information content of the data in this way left coverage of the true clock
-family unchanged but markedly increased the residual model-level uncertainty. The generating clock family was again
+\revrep{family}{model} unchanged but markedly increased the residual model-level uncertainty. The generating clock \revrep{family}{model} was again
 retained in the 95\% posterior model set in all 300 replicates
 (\revdel{Fig.~\mbox{\ref{fig:credible_set}}A; }Table~\ref{tab:sim_summary}). The
 credible-set-size distribution, however, shifted from predominantly singleton
@@ -611,7 +614,7 @@ and tree length (Table~\ref{tab:sim_summary}).
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lc ccc ccc}
 \toprule
-& & \multicolumn{3}{c}{Credible set size (\%)} & \multicolumn{3}{c}{HPD coverage (\%)} \\
+& & \multicolumn{3}{c}{\revrep{Credible}{Posterior model} set size (\%)} & \multicolumn{3}{c}{HPD coverage (\%)} \\
 \cmidrule(lr){3-5} \cmidrule(lr){6-8}
 True model & In 95\% set (\%) & Size 1 & Size 2 & Size 3 & Clock rate & Root age & Tree length \\
 \midrule
@@ -633,7 +636,7 @@ UCLN           & 100  & 28 & 72 & 0 & 96 & 93 & 96 \\
 
 Sampling of the binary indicator $z \in \{0, 1\}$ results in a non-trivial mixing problem in the within-relaxed part of the model.
 A naive flip of $z$ without adjusting the branch-rate vector $\br$ or the hyperparameters $(\sigma_{\mathrm{U}}, \nu_{\mathrm{A}})$ typically proposes a state whose density under the new prior is vanishingly small, because a rate configuration drawn from one prior process rarely looks natural under the other.
-Ordinary Metropolis--Hastings flips of $z$ therefore accept very rarely, and the chain becomes stuck on whichever clock family it started in.
+Ordinary Metropolis--Hastings flips of $z$ therefore accept very rarely, and the chain becomes stuck on whichever clock \revrep{family}{model} it started in.
 We used two specialised cross-model operators for the within-relaxed indicator: an exact Gibbs update of \(z\), and a deterministic bridge proposal that flips \(z\) while coherently remapping the shared
 branch-rate vector between the UCLN and \revrep{autocorrelated}{ACLN} parameterisations. Table~\ref{tab:crossmodel_ops} summarises which state variables each operator proposes to change.
 
@@ -909,10 +912,10 @@ H3N2
 We generated branch-level diagnostic plots for empirical analyses whose
 posterior tree logs contained branch-rate metadata. These diagnostics are not
 all interpreted in the same way. When posterior support was concentrated on the
-strict clock or on a single relaxed-clock family, UCLN-versus-\revrep{autocorrelated}{ACLN}
+strict clock or on a single relaxed-clock \revrep{family}{model}, UCLN-versus-\revrep{autocorrelated}{ACLN}
 branch-rate comparisons were treated as diagnostics rather than as primary
 branch-level summaries. We interpret UCLN-versus-\revrep{autocorrelated}{ACLN} branch-rate
-comparisons only when both relaxed-clock families retained non-negligible
+comparisons only when both relaxed-clock \revrep{families}{models} retained non-negligible
 posterior support.
 
 Table~\ref{tab:si-branch-diagnostics} summarises the status and interpretation
@@ -946,7 +949,7 @@ DENV-4
 \textit{rbcL}, OBAMA
   & UCLN and \revrep{autocorrelated}{ACLN} both supported
   & \revrep{UC--AC}{UCLN--ACLN} scatter shown in the main text; CCD0-MAP tree shown here
-  & Relaxed-clock branch-rate comparison is interpretable because both relaxed-clock families retained substantial posterior support. \\[2pt]
+  & Relaxed-clock branch-rate comparison is interpretable because both relaxed-clock \revrep{families}{models} retained substantial posterior support. \\[2pt]
 
 RSV-A
   & UCLN dominated
