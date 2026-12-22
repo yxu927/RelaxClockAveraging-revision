@@ -834,6 +834,8 @@ When the data do not distinguish decisively among rate processes, the hierarchic
 
 The DENV-4 benchmark addressed a different question: whether a single-run posterior allocation would remain concordant with repeated evidence estimation.
 The mixture agreed with higher-effort nested sampling on the qualitative ranking of clock \revrep{families}{models} while avoiding the run-to-run variability of independent marginal-likelihood estimates.
+\revadd{Nested sampling estimates the marginal likelihood of each clock model separately, so much of its effort is spent on the tree and substitution-model parameters that the three models share, and posterior model probabilities then depend on small differences between large, independently estimated quantities.
+The mixture instead estimates relative support directly within one posterior, which is efficient here because the candidate clock models share almost all of their parameters, whereas nested sampling remains applicable to models that do not.}
 
 \revrep{%
 The four empirical benchmarks show that the mixture recovers the clock-family signal historically associated with each data set rather than being intrinsically biased toward a single family.%
