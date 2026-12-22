@@ -1,0 +1,6 @@
+quantity,condition,posterior_model_probability,median,hpd95_lower,hpd95_upper
+rate,strict,0.2564,4.447022e-03,3.840676e-03,5.083123e-03
+rate,ucln,0.1282,4.553693e-03,3.903054e-03,5.247131e-03
+rate,acln,0.6153,4.405310e-03,3.793995e-03,5.070211e-03
+rate,model_averaged,,4.433812e-03,3.819161e-03,5.108591e-03
+root_age,model_averaged,,7.765968e+00,7.162655e+00,8.501745e+00
