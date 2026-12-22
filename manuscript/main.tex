@@ -10,6 +10,7 @@
 \newcommand{\br}{\bm{r}}
 \setlength{\parskip}{0.6em}
 \setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em} % used only for paragraphs that would otherwise overflow the margin
 \usepackage{mathtools}
 \usepackage{graphicx}
 \usepackage{subcaption} 
@@ -72,7 +73,8 @@
 \linenumbers
 
 
-\begin{abstract} \revrep{Conditioning the inference of a Bayesian phylogenetic time tree on a single molecular clock model treats clock choice as fixed, even when support among plausible clock families is uncertain. When that assumption is wrong, estimated timescales and their uncertainty can be distorted.}{Time-calibrated phylogenies provide a temporal framework for studying evolutionary history, but inference of their topology and divergence times depends on assumptions about how substitution rates vary among lineages. Conditioning this inference on a single clock model ignores uncertainty among plausible clock models.}
+\begin{abstract}\setlength{\emergencystretch}{0pt}% keep the abstract's line breaks, which the response letter cites
+\revrep{Conditioning the inference of a Bayesian phylogenetic time tree on a single molecular clock model treats clock choice as fixed, even when support among plausible clock families is uncertain. When that assumption is wrong, estimated timescales and their uncertainty can be distorted.}{Time-calibrated phylogenies provide a temporal framework for studying evolutionary history, but inference of their topology and divergence times depends on assumptions about how substitution rates vary among lineages. Conditioning this inference on a single clock model ignores uncertainty among plausible clock models.}
 \revrep{Existing practice usually addresses this by fitting strict, uncorrelated lognormal relaxed (UCLN), and autocorrelated clocks separately and comparing their marginal likelihoods, but this requires multiple computationally expensive model selection analyses.}{Strict, uncorrelated lognormal relaxed (UCLN) and autocorrelated lognormal relaxed (ACLN) clocks are commonly compared through separate marginal-likelihood analyses, which can be computationally demanding.}
 \revrep{Here we introduce a hierarchical clock-mixture framework, implemented as the open-source RelaxClockAveraging package for BEAST 2, that separates two questions that are often conflated in clock comparison: whether branch-specific rate variation is needed at all, and, if it is, whether that variation is better described as uncorrelated or autocorrelated. The method averages analytically between strict and relaxed clocks at the top level and then compares UCLN and autocorrelated models within the relaxed class on a shared branch-rate vector, returning posterior probabilities for all three clock families together with model-averaged summaries for parameters shared across them.}{Here we introduce a hierarchical clock-mixture framework, implemented as the open-source RelaxClockAveraging package for BEAST 2, that separates two questions: whether there is branch-specific rate variation and, if so, whether it is uncorrelated or autocorrelated. The method averages analytically between strict- and relaxed-clock likelihoods at the top level and compares UCLN and ACLN priors on a shared branch-rate vector within the relaxed class, returning posterior probabilities for all three models together with model-averaged summaries of shared parameters.}
 \revrep{In stratified simulations, the generating clock family was retained in the 95\% posterior model set in all replicates, while model-averaged estimates of the overall substitution rate, root age, and tree length remained accurate.}{In stratified simulations, the generating clock model was retained in the 95\% posterior model set in all replicates, while model-averaged estimates of the overall substitution rate, root age and tree length remained accurate.}
@@ -317,8 +319,8 @@ We therefore used two specialised cross-model operators for $z$: an exact Gibbs 
 The Gibbs update is standard Bayesian variable selection \citep{george1993variable,kuo1998variable} and accepts with probability one.
 The deterministic bridge extends the quantile-parameterisation idea of \citet{li2012model} to cross-model moves between UCLN and \revrep{the autocorrelated clock}{ACLN}, with the Jacobian required when the MCMC state is the branch-rate vector itself.
 
-Within-component mixing of $\br$ under \revrep{the autocorrelated model}{ACLN} is improved by a block proposal (\texttt{ACSubtreeUIncrementOperator}) that perturbs the whitened residuals of a random subtree under the non-centered parameterisation \citep{papaspiliopoulos2007general} and pushes them back through \revrep{the autocorrelated map}{the ACLN map}.
-Non-centered scale moves on the relaxed-clock hyperparameters $\sigma_{\mathrm{U}}$ and $\nu_{\mathrm{A}}$ (\texttt{UCLDStdevNonCenteredOperator} and \texttt{ACSigma2NonCenteredOperator}) co-transform $\br$ in lockstep with the hyperparameter so that each branch-rate retains its quantile position under the relaxed-clock prior.
+Within-component mixing of $\br$ under \revrep{the autocorrelated model}{ACLN} is improved by a block proposal (\texttt{ACSubtreeUIncrement\allowbreak Operator}) that perturbs the whitened residuals of a random subtree under the non-centered parameterisation \citep{papaspiliopoulos2007general} and pushes them back through \revrep{the autocorrelated map}{the ACLN map}.
+Non-centered scale moves on the relaxed-clock hyperparameters $\sigma_{\mathrm{U}}$ and $\nu_{\mathrm{A}}$ (\texttt{UCLDStdevNonCentered\allowbreak Operator} and \texttt{ACSigma2NonCentered\allowbreak Operator}) co-transform $\br$ in lockstep with the hyperparameter so that each branch-rate retains its quantile position under the relaxed-clock prior.
 
 
 The \revrep{UC--AC bridge}{UCLN--ACLN bridge} showed data-dependent behaviour, with acceptance ranging from $\sim 10^{-5}$ on the 31-taxon \textit{rbcL} \revrep{JTT analysis}{analysis under the Jones--Taylor--Thornton (JTT) amino-acid replacement model \citep{jones1992rapid}} to $\sim 0.5$ on DENV-4; we \revdel{therefore }retained it as a complementary long-range proposal alongside the Gibbs update.
@@ -417,9 +419,9 @@ as a case study for their Bayesian autocorrelated clock%
 
 \revrep{The BEAST RSV2 benchmark is a serially sampled RSV-A G-gene alignment of 129 sequences}{For human respiratory syncytial virus subgroup A (RSV-A), we analysed a serially sampled alignment of 129 partial G-gene sequences} (629 nt) collected between 1956 and 2002, comprising 81 \revadd{sequences from }Belgian isolates and 48 previously published sequences retrieved from GenBank (Table~1 of \citet{zlateva2004molecular}). It was analysed without subsampling or other custom preprocessing, under an HKY site model with estimated base frequencies and a constant-size coalescent tree prior. For this data set, we recorded posterior probabilities for the three clock \revrep{families}{models} together with the overall substitution rate and root age from the full model-averaged posterior, and the UCLN standard deviation as a UCLN-specific summary, so that the mixture analysis could be compared directly with the classical RSV-A timescale reported by \citet{zlateva2004molecular}.
 
-The \revadd{influenza A (}H3N2\revadd{)} structured-coalescent benchmark of \citet{vaughan2014efficient} comprises 980 \revadd{hemagglutinin (}HA\revadd{) gene} sequences from Hong Kong, New York, and New Zealand sampled between 2000 and 2006. Because exact structured-coalescent inference at the full 980-taxon scale was computationally demanding, we analysed a stratified quarter-sized subset of 245 sequences (55 Hong Kong, 79 New York, 111 New Zealand; sampling times 2000.005--2006.175), drawn by proportional largest-remainder sampling across region $\times$ calendar-year strata. The sequence model was GTR with estimated base frequencies and four-category discrete-gamma rate heterogeneity, and the tree prior was the exact three-deme structured coalescent with lognormal priors on deme sizes and the backward migration-rate matrix. For H3N2, we recorded posterior probabilities for the three clock \revrep{families}{models} and
+The \revadd{influenza A (}H3N2\revadd{)} structured-coalescent benchmark of \citet{vaughan2014efficient} comprises 980 \revadd{hemagglutinin (}HA\revadd{) gene} sequences from Hong Kong, New York, and New Zealand sampled between 2000 and 2006. Because exact structured-coalescent inference at the full 980-\revrep{taxon}{sequence} scale was computationally demanding, we analysed a stratified quarter-sized subset of 245 sequences (55 Hong Kong, 79 New York, 111 New Zealand; sampling times 2000.005--2006.175), drawn by proportional largest-remainder sampling across region $\times$ calendar-year strata. The sequence model was GTR with estimated base frequencies and four-category discrete-gamma rate heterogeneity, and the tree prior was the exact three-deme structured coalescent with lognormal priors on deme sizes and the backward migration-rate matrix. For H3N2, we recorded posterior probabilities for the three clock \revrep{families}{models} and
 model-averaged summaries for the overall substitution rate, root age, and
-the three deme-size parameters. We used the published 980-taxon strict-clock
+the three deme-size parameters. We used the published 980-\revrep{taxon}{sequence} strict-clock
 structured-coalescent analysis of \citet{vaughan2014efficient} as an external
 reference for the inferred timescale and broad structured-coalescent summaries,
 rather than as a same-data model-comparison control. For consistency with that
@@ -683,7 +685,7 @@ indicate higher rates across several clades.}
 
 \subsection{Reanalysis of the H3N2 structured-coalescent benchmark}
 
-H3N2 was our most computationally demanding empirical application, combining dense serial sampling with a three-deme structured coalescent on a 245-taxon stratified subset of the 980-taxon alignment of \citet{vaughan2014efficient}. All parameters discussed below had effective sample sizes above 200.
+H3N2 was our most computationally demanding empirical application, combining dense serial sampling with a three-deme structured coalescent on a 245-\revrep{taxon}{sequence} stratified subset of the 980-\revrep{taxon}{sequence} alignment of \citet{vaughan2014efficient}. All parameters discussed below had effective sample sizes above 200.
 
 \revdel{%
 Unlike the RSV benchmark, H3N2 did not collapse onto a single clock family.
@@ -717,11 +719,11 @@ Conditional on relaxation, ACLN received posterior probability $0.828$, correspo
 Thus, ACLN was preferred within the relaxed class, while the strict clock retained non-negligible posterior probability.%
 }
 
-\revdel{We report posterior medians and 95\% HPD intervals, following the convention of \mbox{\citet{vaughan2014efficient}}, and use their published 980-taxon strict-clock analysis as an external timescale reference rather than a same-data model-comparison control. }Model-averaged estimates from the quarter-sized mixture analysis were close to the published full-data summaries \revadd{of \citet{vaughan2014efficient} }(Fig.~\ref{fig:h3n2}). The model-averaged overall
+\revdel{We report posterior medians and 95\% HPD intervals, following the convention of Vaughan et al.\ (2014), and use their published 980-taxon strict-clock analysis as an external timescale reference rather than a same-data model-comparison control. }Model-averaged estimates from the quarter-sized mixture analysis were close to the published full-data summaries \revadd{of \citet{vaughan2014efficient} }(Fig.~\ref{fig:h3n2}). The model-averaged overall
 substitution rate was $4.434 \times 10^{-3}$ substitutions site$^{-1}$
 year$^{-1}$ (95\% HPD $(3.82\text{--}5.11) \times 10^{-3}$), compared with
 $5.03 \times 10^{-3}$ (95\% HPD $(4.58\text{--}5.51) \times 10^{-3}$) in the
-published 980-taxon strict-clock analysis. The corresponding root age was
+published 980-\revrep{taxon}{sequence} strict-clock analysis. The corresponding root age was
 7.766 years (95\% HPD 7.16--8.50), close to the published 7.62 years
 (95\% HPD 7.21--8.11). Relative to the most recent sample in 2006.175, this
 implies a root date of 1998.41 (95\% HPD 1997.67--1999.01). The H3N2 samples
@@ -737,10 +739,10 @@ the original benchmark. The model-averaged posterior medians were 1.19 for Hong
 Kong (95\% HPD 0.74--1.78), 0.54 for New Zealand (95\% HPD 0.34--0.78), and 1.54
 for New York (95\% HPD 1.01--2.17), whereas the full-data strict-clock analysis
 reported 1.67, 0.864, and 2.66, respectively. New Zealand was the smallest deme
-and New York the largest in both analyses, but the 245-taxon estimates were
+and New York the largest in both analyses, but the 245-\revrep{taxon}{sequence} estimates were
 smaller than the full-data estimates for every deme. Because total tree length
-and total migration counts scale strongly with the number of sampled taxa, we do
-not compare those quantities directly between the 245- and 980-taxon analyses.
+and total migration counts scale strongly with the number of sampled \revrep{taxa}{sequences}, we do
+not compare those quantities directly between the 245- and 980-\revrep{taxon}{sequence} analyses.
 
 The H3N2 analysis shows that the hierarchical mixture can be applied in a demanding structured-coalescent setting, identifying \revrep{the autocorrelated clock}{ACLN} as the dominant relaxed-clock \revrep{family}{model} while the strict clock retains non-negligible posterior probability, with an epidemic timescale that remains close to the published full-data strict-clock reference.
 
@@ -844,7 +846,7 @@ Across the four empirical benchmarks, posterior support was concentrated on diff
 } The \textit{rbcL} benchmark also showed that uncertainty outside the clock layer can propagate directly into clock-\revrep{family}{model} support. Under a fixed JTT model, \textit{rbcL} concentrated almost all posterior mass on \revrep{the autocorrelated clock}{ACLN}%
 \revdel{, consistent with its historical role in motivating autocorrelated-rate models (Thorne et al. 1998)}. Under an OBAMA site-model sensitivity analysis \citep{bouckaert2020obama}, the strict clock remained effectively excluded, whereas both relaxed-clock \revrep{families}{models} retained substantial posterior support\revdel{: \(P_{\mathrm{UC}}\approx0.409\) and \(P_{\mathrm{AC}}\approx0.591\)}, with a modest preference for \revrep{the autocorrelated model}{ACLN}. This suggests that the richer site-model specification absorbed part of the heterogeneity that the fixed JTT analysis had to attribute to lineage-specific rate structure.\revdel{ The branch-level comparison further showed that UCLN-conditioned and autocorrelated-clock-conditioned mean rate multipliers were broadly concordant across retained branches \mbox{(Fig.~\ref{fig:rbcl-obama-branch-rates})}, indicating that the site-model sensitivity primarily altered posterior allocation between relaxed-clock families rather than producing strongly divergent branch-wise rate summaries.}
 In the RSV-A G-gene benchmark, posterior mass concentrated almost entirely on UCLN, while the inferred viral timescale remained close to the estimates reported by \citet{zlateva2004molecular}. The CCD0-MAP summary tree provided a branch-level view of the rate heterogeneity implied by this allocation (Fig.~\ref{fig:rsv2-rate-tree}), making explicit that the earlier evidence against a single-rate molecular clock corresponds here to posterior support for UCLN rather than to diffuse uncertainty across relaxed-clock \revrep{families}{models}.
-On the 245-taxon H3N2 subset, the relaxed class received most posterior mass with support concentrated on \revrep{the autocorrelated family}{ACLN}, and the strict clock retained non-negligible probability; because the subset changes both the data and the clock treatment relative to the published 980-taxon strict-clock analysis of \citet{vaughan2014efficient}, we treat the timescale agreement as a benchmark check rather than a controlled estimate of the effect of clock choice. These examples illustrate that clock-model support and downstream timescale sensitivity are related but not identical \citep{ho2014molecular,duchene2014impact}: a preferred clock model may change while some shared summaries remain robust, and robustness of a particular summary is not itself a reason to fix the clock in advance. 
+On the 245-\revrep{taxon}{sequence} H3N2 subset, the relaxed class received most posterior mass with support concentrated on \revrep{the autocorrelated family}{ACLN}, and the strict clock retained non-negligible probability; because the subset changes both the data and the clock treatment relative to the published 980-\revrep{taxon}{sequence} strict-clock analysis of \citet{vaughan2014efficient}, we treat the timescale agreement as a benchmark check rather than a controlled estimate of the effect of clock choice. These examples illustrate that clock-model support and downstream timescale sensitivity are related but not identical \citep{ho2014molecular,duchene2014impact}: a preferred clock model may change while some shared summaries remain robust, and robustness of a particular summary is not itself a reason to fix the clock in advance. 
 
 \revadd{%
 Substitution rates vary among lineages for many reasons
