@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=1in,headheight=14pt]{geometry}
 \usepackage{setspace}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -43,15 +43,25 @@
 \newcommand{\E}{\mathbb{E}}
 
 
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\ifodd\value{page}\else\small XU ET AL.\fi}
+\fancyhead[R]{\ifodd\value{page}\small HIERARCHICAL CLOCK-MIXTURE MODEL\fi}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
 \title{A hierarchical clock-mixture model for Bayesian phylogenetic dating}
-\author{Yuan Xu$^{1,2}$, Jordan Douglas$^{1,3,4}$, Remco R. Bouckaert$^{1,5}$, Alexei J. Drummond$^{1,2}$ \\[0.5em]
+\author{Yuan Xu$^{1,2}$, Jordan Douglas$^{1,3,4}$, Remco R. Bouckaert$^{1,5}$, Alexei J. Drummond$^{1,2,*}$ \\[0.5em]
 \normalsize $^1$ Centre for Computational Evolution, University of Auckland, Auckland, New Zealand\\
 \normalsize $^2$ School of Biological Sciences, University of Auckland, Auckland, New Zealand\\
 \normalsize $^3$ Research School of Biology, Australian National University, ACT, Australia\\
 \normalsize $^4$ Department of Physics, University of Auckland, Auckland, New Zealand\\
-\normalsize $^5$ School of Computer Science, University of Auckland, Auckland, New Zealand
+\normalsize $^5$ School of Computer Science, University of Auckland, Auckland, New Zealand\\[0.5em]
+\small\textit{$^{*}$ Corresponding author: Alexei J. Drummond, Centre for Computational Evolution, University of}\\
+\small\textit{Auckland, Auckland, New Zealand; E-mail: \href{mailto:a.drummond@auckland.ac.nz}{a.drummond@auckland.ac.nz}}
 }
-\date{\phantom{December 15, 2026}} % blank, but keeps the page layout that the response locators refer to
+\date{}
 
 
 
@@ -70,6 +80,12 @@
 \revrep{On a DENV-4 benchmark, the mixture reproduced the higher-effort nested-sampling ranking of clock families while avoiding the extreme run-to-run variability of independent marginal-likelihood estimates. On empirical benchmarks, the method recovered strong support for the autocorrelated clock on the classical 31-taxon chloroplast \textit{rbcL} data set. On an RSV-A G-gene data set it concentrated virtually all posterior support on UCLN while preserving the established RSV-A timescale. On a 245-taxon structured-coalescent H3N2 dataset it assigned most posterior mass to the relaxed-clock class, with support within that class concentrated on the autocorrelated family, and the inferred timescale remained consistent with the published estimate.}{On one empirical benchmark, the mixture reproduced the qualitative clock-model ranking from higher-effort nested sampling. Across the four empirical data sets, support ranged from near-exclusive preference for one clock model to uncertainty among alternatives, and two viral applications yielded model-averaged timescales close to published estimates.}
 \revdel{These results show that clock-model support and downstream timescale sensitivity are related but not identical.}
 \revrep{Single-clock dating analyses can still be adequate, but fixing a clock model should be justified by posterior support rather than treated as a default assumption.}{The framework quantifies uncertainty among candidate clock models and propagates it into divergence-time estimates within a single Bayesian analysis.}
+
+% Keep the response letter's line references unchanged.
+\begin{nolinenumbers}
+\smallskip
+\noindent\textit{Keywords:} Bayesian phylogenetics; BEAST 2; divergence-time estimation; molecular clock; model averaging; relaxed clock.
+\end{nolinenumbers}
 \end{abstract}
 
 \section{Introduction}
@@ -325,10 +341,14 @@ For strict-clock simulations, all branches shared this single rate.
 For UCLN simulations, the log-scale standard deviation was drawn as $\sigma_{\mathrm{U}} \sim \mathrm{LogNormal}(-1.1,0.6)$.
 For \revrep{autocorrelated}{ACLN} simulations, the variance parameter was drawn as $\nu_{\mathrm{A}} \sim \mathrm{LogNormal}(-4,1.0)$, with the root log-rate fixed at $x_0 = 0$.
 Each replicate was then analysed under the full hierarchical mixture model using the same priors, fixed mixture weights, and operator settings as in the main analyses.
-Full simulation scripts are provided in the Supplementary Material.
+\revrep{Full simulation scripts are provided in the Supplementary Material.}{%
+Supplementary Note~3 describes the simulation protocol. The simulated alignments
+and BEAST XML files are archived~in~Dryad~%
+(\mbox{DOI~10.5061/dryad.9w0vt4bwv,
+\href{http://datadryad.org/share/LINK_NOT_FOR_PUBLICATION/gBkczj_DgCazSqSaJhtLHaYO8FZtd066CPxQwDypFUI}{reviewer link}}).}
 As an additional check outside this regime, we ran a further set of simulations under a lower substitution rate ($\mu \sim \mathrm{LogNormal}(-5,0.5)$) and shorter alignments
 (600~nucleotides), placing the data in a lower-information regime
-(median $\mu H = 0.10$ substitutions site$^{-1}$, central 95\% range 0.04--0.29). Results are reported in the Supplementary Material.
+(median $\mu H = 0.10$ substitutions site$^{-1}$, central 95\% range 0.04--0.29). Results~are reported in \revrep{the Supplementary Material}{\mbox{Supplementary Figure~S1 and Table~S1}}.
 
 The simulation study addressed two questions. First, we asked whether the analysis placed posterior support on the correct generating clock model. For replicate $j$, let $\hat p_{j,\mathrm{S}}$, $\hat p_{j,\mathrm{UC}}$, and $\hat p_{j,\mathrm{AC}}$ denote the posterior means of Equation~\ref{eq:three_model_probs}. We summarised discrete-model recovery by whether the true generating model was contained in the 95\% posterior model set, defined as the smallest set of clock models whose cumulative posterior probability reached the nominal 95\% level.
 
@@ -381,7 +401,7 @@ Supplementary Note~6.%
 }
 
 \subsection{Empirical analyses}
-The four empirical data sets benchmarked different aspects of the method: DENV-4 against standalone evidence-based model comparison, the 31-taxon \textit{rbcL} set of \citet{thorne1998estimating} as a historical \revrep{benchmark for autocorrelated-rate inference}{case study}, and RSV-A and H3N2 as contemporary viral applications differing in scale and phylogenetic context. All mixture analyses used the same prior masses as in the simulation study so that strict, UCLN, and \revrep{autocorrelated}{ACLN} \revadd{clocks} each received prior probability $1/3$, with non-clock model components held fixed across clock-model comparisons.
+The four empirical data sets benchmarked different aspects of the method: DENV-4 against standalone evidence-based model comparison, the 31-taxon \textit{rbcL} set of \citet{thorne1998estimating} as a historical \revrep{benchmark for autocorrelated-rate inference}{case study}, and RSV-A and H3N2 as contemporary viral applications differing in scale and phylogenetic context. All mixture analyses used the same prior masses as in the simulation study so that strict, UCLN, and \revrep{autocorrelated}{ACLN} \revadd{clocks} each received prior probability $1/3$, with non-clock model components held fixed across clock-model comparisons. \revadd{Supplementary Tables~S2--S4 summarise the MCMC proposals and their performance across the empirical analyses.}
 
 
 For \revadd{dengue virus serotype 4 (}DENV-4\revadd{)}, we analysed the 17-\revrep{taxon}{tip} serially sampled envelope-gene alignment (1485 bp) spanning 1956--1994 compiled by \citet{rambaut2000estimating} from the Dengue-4 sequences of \citet{lanciotti1997molecular}, with one recombinant sequence identified by \citet{worobey1999widespread} omitted. We used an HKY site model with estimated base frequencies, four-category discrete-gamma rate heterogeneity, and a constant-size coalescent tree prior. We additionally fitted standalone strict-clock, UCLN, and \revrep{autocorrelated analyses}{ACLN analyses}
@@ -406,7 +426,7 @@ rather than as a same-data model-comparison control. For consistency with that
 reference, H3N2 summaries are reported as posterior medians and 95\% highest
 posterior density intervals.
 
-For branch-level visualisation, we generated a CCD0-MAP summary tree \citep{berling2025accurate} for the RSV-A analysis and coloured branches by the posterior branch-rate summaries logged by the hierarchical mixture analysis. For the rbcL OBAMA sensitivity analysis, we compared the two relaxed-clock families directly by computing UCLN-conditioned and \revrep{autocorrelated-clock-conditioned}{ACLN-conditioned} posterior mean branch-rate multipliers for each branch. Branches were identified across posterior trees by their descendant taxon sets, and conditional means were weighted by the terminal responsibilities \(p_{\mathrm{UC}}\) and \(p_{\mathrm{AC}}\) from Equation~\ref{eq:three_model_probs}. For the branch-wise comparison, we retained only branches with posterior frequency at least 0.5 in the posterior tree sample. Analogous branch-level diagnostics were considered for all empirical analyses whose posterior tree logs contained branch-rate metadata. Supplementary Note~5 summarises which diagnostics were displayed, archived, or not interpretable from the available tree logs. We interpret \revrep{UCLN-versus-autocorrelated}{UCLN-versus-ACLN} branch-rate comparisons only when both relaxed-clock families retain non-negligible posterior support; otherwise the corresponding plots are treated as diagnostics rather than primary branch-level summaries.
+For branch-level visualisation, we generated a CCD0-MAP summary tree \citep{berling2025accurate} for the RSV-A analysis and coloured branches by the posterior branch-rate summaries logged by the hierarchical mixture analysis. For the rbcL OBAMA sensitivity analysis, we compared the two relaxed-clock families directly by computing UCLN-conditioned and \revrep{autocorrelated-clock-conditioned}{ACLN-conditioned} posterior mean branch-rate multipliers for each branch. Branches were identified across posterior trees by their descendant taxon sets, and conditional means were weighted by the terminal responsibilities \(p_{\mathrm{UC}}\) and \(p_{\mathrm{AC}}\) from Equation~\ref{eq:three_model_probs}. For the branch-wise comparison, we retained only branches with posterior frequency at least 0.5 in the posterior tree sample. Analogous branch-level diagnostics were considered for all empirical analyses whose posterior tree logs contained branch-rate metadata. Supplementary Note~5 summarises which diagnostics were displayed, archived, or not interpretable from the available tree logs \revadd{(Table~S5)}. \revadd{Supplementary Figures~S2--S4 show the rate-coloured CCD0-MAP trees for DENV-4 and the JTT and OBAMA analyses of \textit{rbcL}, respectively.} We interpret \revrep{UCLN-versus-autocorrelated}{UCLN-versus-ACLN} branch-rate comparisons only when both relaxed-clock families retain non-negligible posterior support; otherwise the corresponding plots are treated as diagnostics rather than primary branch-level summaries.
 
 \subsection{Software implementation}
 
@@ -559,6 +579,16 @@ denote individual replicate runs or triplets, and diamonds denote mean
   \label{fig:d4-ns-benchmark}
 \end{figure}
 
+\begingroup
+\small\raggedright
+\revadd{\textbf{Alt text:} Panel A compares posterior clock-model probabilities
+from nested sampling and the mixture for DENV-4. Panel B shows nested-sampling
+log marginal likelihoods. Estimates vary widely across low-effort replicates.
+Higher-effort runs show less variation and broadly agree with the mixture in
+ranking the strict clock first, followed by UCLN and ACLN.}
+\par
+\endgroup
+
 
 \subsection{\texorpdfstring{The 31-taxon \textit{rbcL} benchmark\revdel{ for autocorrelated-rate inference}}{The 31-taxon rbcL benchmark}}
 
@@ -596,6 +626,16 @@ rates.}
   \label{fig:rbcl-obama-branch-rates}
 \end{figure}
 
+\begingroup
+\small\raggedright
+\revadd{\textbf{Alt text:} Scatterplot comparing posterior mean branch-rate
+multipliers conditional on UCLN (horizontal axis) and ACLN (vertical axis) for
+\textit{rbcL} under OBAMA. Points broadly follow the dashed equality line on
+logarithmic axes. Point size indicates branch posterior frequency; red and blue
+denote higher and lower ACLN-conditioned multipliers relative to UCLN.}
+\par
+\endgroup
+
 
 \subsection{The RSV-A G-gene benchmark}
 
@@ -620,6 +660,15 @@ hierarchical clock-mixture analysis. Colour-bar values are in substitutions site
 support, the displayed branch-rate pattern is effectively UCLN-dominated.}
   \label{fig:rsv2-rate-tree}
 \end{figure}
+
+\begingroup
+\small\raggedright
+\revadd{\textbf{Alt text:} RSV-A time tree with the root on the left and tips on
+the right. Branch lengths represent time in years. Most branches are blue or
+purple, indicating lower substitution rates; scattered orange and red branches
+indicate higher rates across several clades.}
+\par
+\endgroup
 
 
 \subsection{Reanalysis of the H3N2 structured-coalescent benchmark}
@@ -735,6 +784,16 @@ reference estimates and 95\% HPD intervals.%
 
   \label{fig:h3n2}
 \end{figure}
+
+\begingroup
+\small\raggedright
+\revadd{\textbf{Alt text:} Two stacked horizontal interval plots compare the
+245-sequence H3N2 analysis (red circles) with the 980-sequence reference (blue
+squares). Above, the three clock-conditional posterior median rates are similar
+and lower than the reference estimate, with overlapping intervals. Below, the
+model-averaged root age is close to the reference, with a wider interval.}
+\par
+\endgroup
 
 
 \section{Discussion}
@@ -869,24 +928,28 @@ for computational resources and helpful discussions.
 
 \section*{Data Availability}
 
-Analysis-ready empirical alignments, sampling-date metadata, BEAST~2 XML files,
-LinguaPhylo simulation scripts, nested-sampling configuration files,
-post-processing scripts, figure-generation scripts, posterior summary files,
-and processed data files needed to reproduce the analyses reported in this
-study are available to reviewers through the temporary Dryad Reviewer URL:
-\url{http://datadryad.org/share/LINK_NOT_FOR_PUBLICATION/gBkczj_DgCazSqSaJhtLHaYO8FZtd066CPxQwDypFUI}.
+\begingroup
+\setlength{\emergencystretch}{2em}
+\revadd{The empirical and simulated alignments, sampling dates, BEAST~2 XML files,
+simulation and analysis scripts, and posterior summaries are archived in Dryad
+(\mbox{DOI~10.5061/dryad.9w0vt4bwv},
+\mbox{\href{http://datadryad.org/share/LINK_NOT_FOR_PUBLICATION/gBkczj_DgCazSqSaJhtLHaYO8FZtd066CPxQwDypFUI}{reviewer link}}).
+The source code, examples and templates for the \texttt{RelaxClockAveraging}
+package are archived in Zenodo
+(\href{https://doi.org/10.5281/zenodo.20684860}{\nolinkurl{10.5281/zenodo.20684860}}),
+with separate GitHub repositories for
+\mbox{\href{https://github.com/yxu927/RelaxClockAveraging}{software development}} and
+\mbox{\href{https://github.com/yxu927/mixture_data}{data analysis}}.}
+\par
+\endgroup
 
-The \texttt{RelaxClockAveraging} BEAST package source code, including the implementation of the hierarchical
-clock-mixture model and associated example/template files, is archived in
-Zenodo:
-\url{https://doi.org/10.5281/zenodo.20684860}.
+\begin{nolinenumbers}
+\section*{\revadd{Supplementary Material}}
 
-Development versions of the software and analysis repository are available at
-\url{https://github.com/yxu927/RelaxClockAveraging} and
-\url{https://github.com/yxu927/mixture_data}. Previously published sequence
-data analysed in this study are available from the original sources cited in
-the manuscript; the analysis-ready versions used here are included in the Dryad
-archive.
+\revadd{Supplementary Notes~1--6, Figures~S1--S5, and Tables~S1--S6
+are available at SYSBIO online.}
+\end{nolinenumbers}
+
 \clearpage
 \bibliographystyle{plainnat}
 \bibliography{references}
