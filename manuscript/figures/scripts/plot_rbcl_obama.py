@@ -79,6 +79,9 @@ def plot(output):
     ax.set_yticks([t for t in ticks if lo_plot <= t <= hi_plot])
     ax.xaxis.set_major_formatter(mticker.FormatStrFormatter("%g"))
     ax.yaxis.set_major_formatter(mticker.FormatStrFormatter("%g"))
+    # Newer Matplotlib labels minor log ticks on short axes; keep them unlabelled.
+    ax.xaxis.set_minor_formatter(mticker.NullFormatter())
+    ax.yaxis.set_minor_formatter(mticker.NullFormatter())
 
     ax.set_xlabel(f"{X_CLOCK}-conditioned mean\n{QUANTITY}")
     ax.set_ylabel(f"{Y_CLOCK}-conditioned mean", labelpad=15.190625,

@@ -1,15 +1,19 @@
 # Figure scripts
 
-Scripts that build the DENV-4 nested-sampling figure (`../nsandmixture.pdf`)
-and the H3N2 figure (`../H3N2.pdf`). They need Python 3 with numpy and
-matplotlib.
+Scripts that build the DENV-4 nested-sampling figure (`../nsandmixture.pdf`),
+the *rbcL* OBAMA branch-rate figure
+(`../rbcL_OBAMA_UC_vs_AC_branch_rates.pdf`) and the H3N2 figure
+(`../H3N2.pdf`), and that summarise the calibration-sensitivity runs. They need
+Python 3 with numpy and matplotlib.
 
 ## Rebuilding the figures
 
     python3 plot_denv4.py
+    python3 plot_rbcl_obama.py
     python3 plot_h3n2.py
 
-These read only the small CSV files in `data/`, so the raw logs are not needed.
+These read only the small CSV and TSV files in `data/`, so the raw logs are not
+needed.
 
 ## Rebuilding the summary data
 
@@ -33,6 +37,22 @@ and writes
 
 `data/h3n2_reference.csv` is entered by hand from the published 980-sequence
 strict-clock analysis of Vaughan et al. (2014).
+
+`data/rbcL_OBAMA.tsv` holds one row per branch found in at least half of the
+posterior trees of the *rbcL* OBAMA analysis (`rbcl/31rbcl_OBAMA-thorne31.trees`
+and `rbcl/31rbcl_OBAMA.log` in the same directory, 10% burn-in): its posterior
+frequency and its mean rate multiplier conditional on UCLN and on ACLN.
+
+## Calibration-sensitivity summaries
+
+    python3 summarise_calibration.py /path/to/calibration_sensitivity [output_dir]
+
+The argument is the unpacked `calibration_sensitivity.zip` from the Dryad
+deposit (<https://doi.org/10.5061/dryad.9w0vt4bwv>). The script writes
+`fig_s5.csv` (posterior clock probabilities, and target-node ages relative to
+the true age, for Supplementary Fig. S5) and `table_s6.csv` (root ages and
+substitution rates for Supplementary Table S6). Here the first 1,000,000 states
+of each of the four chains are discarded.
 
 ## Conventions
 
