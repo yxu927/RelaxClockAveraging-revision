@@ -1,0 +1,10 @@
+sample=291481000
+totalSwaps=291481
+successfullSwaps=68370
+successfullSwaps0=1730
+deltaTemperature=0.0017636773948707376
+lastSwaps=[false, false, false, false, false, false, false, false, true, true, false, true, true, false, false, false, false, false, false, false, true, false, false, false, true, true, true, false, false, false, false, false, false, false, false, false, false, true, false, false, true, true, true, false, true, false, false, false, true, false, false, false, false, false, false, true, false, true, false, false, false, false, false, true, false, true, true, false, true, false, false, false, false, true, false, true, false, false, false, true, false, true, false, false, false, false, false, true, true, false, true, false, false, false, false, true, true, false, false, false]
+beta_chain.0=0.9947368154940025
+beta_chain.1=1.0
+beta_chain.2=0.9964850437081703
+beta_chain.3=0.9982394276867201
